@@ -1096,50 +1096,40 @@ function PlasmicProjectPopOver__RenderFunc(props) {
                       const currentItem = __plasmic_item_0;
                       const currentIndex = __plasmic_idx_0;
                       return (
-                        <div
-                          className={classNames("all", sty.freeBox__ojhMv, {
-                            [sty.freeBoxopen__ojhMvxznOk]: hasVariant(
+                        <PlasmicImg__
+                          alt={""}
+                          className={classNames(sty.img___2VzK, {
+                            [sty.imgopen___2VzKXznOk]: hasVariant(
                               $state,
                               "open",
                               "open"
                             )
                           })}
+                          displayHeight={"400px"}
+                          displayMaxHeight={"none"}
+                          displayMaxWidth={"none"}
+                          displayMinHeight={"0"}
+                          displayMinWidth={"0"}
+                          displayWidth={
+                            hasVariant($state, "open", "open") ? "100%" : "auto"
+                          }
+                          height={""}
                           key={currentIndex}
-                        >
-                          <PlasmicImg__
-                            alt={""}
-                            className={classNames(sty.img___2VzK, {
-                              [sty.imgopen___2VzKXznOk]: hasVariant(
-                                $state,
-                                "open",
-                                "open"
-                              )
-                            })}
-                            displayHeight={"auto"}
-                            displayMaxHeight={"none"}
-                            displayMaxWidth={"100%"}
-                            displayMinHeight={"0"}
-                            displayMinWidth={"0"}
-                            displayWidth={
-                              hasVariant($state, "open", "open")
-                                ? "100%"
-                                : "auto"
-                            }
-                            src={(() => {
-                              try {
-                                return currentItem.projectImg.url;
-                              } catch (e) {
-                                if (
-                                  e instanceof TypeError ||
-                                  e?.plasmicType === "PlasmicUndefinedDataError"
-                                ) {
-                                  return "https://static1.plasmic.app/components/react-slick/slide1.png";
-                                }
-                                throw e;
+                          src={(() => {
+                            try {
+                              return currentItem.projectImg.url;
+                            } catch (e) {
+                              if (
+                                e instanceof TypeError ||
+                                e?.plasmicType === "PlasmicUndefinedDataError"
+                              ) {
+                                return "https://static1.plasmic.app/components/react-slick/slide1.png";
                               }
-                            })()}
-                          />
-                        </div>
+                              throw e;
+                            }
+                          })()}
+                          width={""}
+                        />
                       );
                     })}
                   </SliderWrapper>

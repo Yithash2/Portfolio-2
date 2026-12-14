@@ -755,28 +755,12 @@
     display: flex;
   }
 }
-.freeBox__ojhMv {
-  display: flex;
-  flex-direction: column;
-  position: relative;
-  width: 100%;
-  height: auto;
-  max-width: 100%;
-  justify-content: center;
-  align-items: center;
-  align-self: center;
-  min-width: 0;
-  padding: 8px;
-}
-.freeBoxopen__ojhMvxznOk {
-  display: flex;
-  flex-direction: column;
-  column-gap: 0px;
-}
 .img___2VzK {
   object-fit: cover;
-  max-width: 100%;
   align-self: center;
+  z-index: 41;
+  height: 400px;
+  width: auto;
 }
 .img___2VzK > picture > img {
   object-fit: cover;
