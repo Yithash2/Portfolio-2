@@ -750,27 +750,23 @@
   align-items: stretch;
 }
 .sliderCarouselopen:global(.__wab_instance) {
-  width: 100%;
-  min-width: 0;
+  width: auto;
 }
 @media (min-width: 0px) and (max-width: 768px) {
   .sliderCarouselopen:global(.__wab_instance) {
     display: flex;
   }
 }
-.img___2VzK {
+.img__qpXfa {
   object-fit: cover;
-  align-self: center;
-  z-index: 41;
-  height: 400px;
-  width: auto;
+  max-width: 100%;
 }
-.img___2VzK > picture > img {
+.img__qpXfa > picture > img {
   object-fit: cover;
 }
-.imgopen___2VzKXznOk {
-  width: auto;
-  height: 22em;
-  flex-grow: 0;
-  flex-shrink: 0;
+.imgopen__qpXfaxznOk {
+  object-fit: cover;
+}
+.imgopen__qpXfaxznOk > picture > img {
+  object-fit: cover;
 }

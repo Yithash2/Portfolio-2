@@ -935,7 +935,14 @@ function PlasmicProjectPopOver__RenderFunc(props) {
                             "a",
                             "a__vjKrf",
                             "__wab_text",
-                            sty.link___5Fhfc
+                            sty.link___5Fhfc,
+                            {
+                              [sty.linkopen___5FhfcXznOk]: hasVariant(
+                                $state,
+                                "open",
+                                "open"
+                              )
+                            }
                           )}
                           component={Link}
                           href={(() => {
@@ -1021,7 +1028,7 @@ function PlasmicProjectPopOver__RenderFunc(props) {
                   className: classNames("__wab_instance", sty.sliderCarousel, {
                     [sty.sliderCarouselopen]: hasVariant($state, "open", "open")
                   }),
-                  dots: false,
+                  dots: hasVariant($state, "open", "open") ? false : false,
                   initialSlide: generateStateValueProp($state, [
                     "sliderCarousel",
                     "currentSlide"
@@ -1048,7 +1055,7 @@ function PlasmicProjectPopOver__RenderFunc(props) {
                     hasVariant(globalVariants, "screen", "mobileOnly")
                       ? true
                       : hasVariant($state, "open", "open")
-                        ? false
+                        ? true
                         : undefined,
                   vertical:
                     hasVariant($state, "open", "open") &&
@@ -1098,41 +1105,63 @@ function PlasmicProjectPopOver__RenderFunc(props) {
                       return (
                         <PlasmicImg__
                           alt={""}
-                          className={classNames(sty.img___2VzK, {
-                            [sty.imgopen___2VzKXznOk]: hasVariant(
+                          className={classNames(sty.img__qpXfa, {
+                            [sty.imgopen__qpXfaxznOk]: hasVariant(
                               $state,
                               "open",
                               "open"
                             )
                           })}
-                          displayHeight={
-                            hasVariant($state, "open", "open")
-                              ? "22em"
-                              : "400px"
-                          }
+                          displayHeight={"auto"}
                           displayMaxHeight={"none"}
-                          displayMaxWidth={"none"}
+                          displayMaxWidth={"100%"}
                           displayMinHeight={"0"}
                           displayMinWidth={"0"}
-                          displayWidth={
-                            hasVariant($state, "open", "open") ? "auto" : "auto"
+                          displayWidth={"auto"}
+                          height={
+                            hasVariant($state, "open", "open")
+                              ? "400"
+                              : undefined
                           }
-                          height={""}
                           key={currentIndex}
-                          src={(() => {
-                            try {
-                              return currentItem.projectImg.url;
-                            } catch (e) {
-                              if (
-                                e instanceof TypeError ||
-                                e?.plasmicType === "PlasmicUndefinedDataError"
-                              ) {
-                                return "https://static1.plasmic.app/components/react-slick/slide1.png";
-                              }
-                              throw e;
-                            }
-                          })()}
-                          width={""}
+                          loading={"lazy"}
+                          src={
+                            hasVariant($state, "open", "open")
+                              ? (() => {
+                                  try {
+                                    return currentItem.projectImg.url;
+                                  } catch (e) {
+                                    if (
+                                      e instanceof TypeError ||
+                                      e?.plasmicType ===
+                                        "PlasmicUndefinedDataError"
+                                    ) {
+                                      return undefined;
+                                    }
+                                    throw e;
+                                  }
+                                })()
+                              : undefined
+                          }
+                          width={
+                            hasVariant($state, "open", "open")
+                              ? (() => {
+                                  try {
+                                    return currentItem.projectImg.imageMeta
+                                      .width;
+                                  } catch (e) {
+                                    if (
+                                      e instanceof TypeError ||
+                                      e?.plasmicType ===
+                                        "PlasmicUndefinedDataError"
+                                    ) {
+                                      return undefined;
+                                    }
+                                    throw e;
+                                  }
+                                })()
+                              : undefined
+                          }
                         />
                       );
                     })}
