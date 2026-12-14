@@ -11,12 +11,21 @@
   "dependencies": {
     "@plasmicapp/cli": "^0.1.389",
     "@plasmicapp/react-web": "^1.0.51",
-    "next": "14.2.35",
+    "@plasmicpkgs/cms": "^0.0.45",
+    "@plasmicpkgs/plasmic-cms": "^0.0.337",
+    "@plasmicpkgs/plasmic-nav": "^0.0.236",
+    "@plasmicpkgs/react-slick": "^0.0.290",
+    "@plasmicpkgs/react-youtube": "^7.13.270",
+    "copy-to-clipboard": "^4.0.2",
+    "next": "^16.5.1",
+    "plasmic": "^1.0.3",
     "react": "^18",
-    "react-dom": "^18"
+    "react-dom": "^18",
+    "react-slick": "^0.31.0",
+    "slick-carousel": "^2.0.0"
   },
   "devDependencies": {
-    "eslint": "^8",
-    "eslint-config-next": "14.2.35"
+    "eslint": "^10.17.0",
+    "eslint-config-next": "^16.5.1"
   }
 }

@@ -89,3 +89,10 @@ jobs:
           else
             echo "PR already exists for $PR_HEAD -> $PR_BASE (#$existing); skipping create."
           fi
+      - id: gh-pages
+        name: Publish to GitHub Pages
+        uses: JamesIves/github-pages-deploy-action@4.1.0
+        if: ${{ steps.build.outputs.publish_dir }}
+        with:
+          branch: gh-pages
+          folder: ${{ steps.build.outputs.publish_dir }}
