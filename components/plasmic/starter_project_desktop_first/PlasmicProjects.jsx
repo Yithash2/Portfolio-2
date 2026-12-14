@@ -22,6 +22,7 @@ import {
   generateStateOnChangeProp,
   generateStateOnChangePropForCodeComponents,
   generateStateValueProp,
+  get as $stateGet,
   hasVariant,
   initializeCodeComponentStates,
   initializePlasmicStates,
@@ -159,18 +160,6 @@ export const serverQueryTree = {
       initFunc: ({ $props, $state, $queries, $q, $ctx }) => "Bal Cosmique"
     },
     {
-      path: "projectPopOver.open",
-      type: "private",
-      variableType: "boolean",
-      initFunc: ({ $props, $state, $queries, $q, $ctx }) => undefined
-    },
-    {
-      path: "projectPopOver.open2",
-      type: "private",
-      variableType: "boolean",
-      initFunc: ({ $props, $state, $queries, $q, $ctx }) => false
-    },
-    {
       path: "sliderCarousel[].currentSlide",
       type: "private",
       variableType: "number",
@@ -182,6 +171,12 @@ export const serverQueryTree = {
       variableType: "number",
       initFunc: ({ $props, $state, $queries, $q, $ctx }) => 0,
       refName: "sliderCarousel2"
+    },
+    {
+      path: "projectPopOver.open",
+      type: "private",
+      variableType: "boolean",
+      initFunc: ({ $props, $state, $queries, $q, $ctx }) => false
     }
   ],
 
@@ -224,18 +219,6 @@ function PlasmicProjects__RenderFunc(props) {
         initFunc: ({ $props, $state, $queries, $q, $ctx }) => "Bal Cosmique"
       },
       {
-        path: "projectPopOver.open",
-        type: "private",
-        variableType: "boolean",
-        initFunc: ({ $props, $state, $queries, $q, $ctx }) => undefined
-      },
-      {
-        path: "projectPopOver.open2",
-        type: "private",
-        variableType: "boolean",
-        initFunc: ({ $props, $state, $queries, $q, $ctx }) => false
-      },
-      {
         path: "sliderCarousel[].currentSlide",
         type: "private",
         variableType: "number",
@@ -249,6 +232,12 @@ function PlasmicProjects__RenderFunc(props) {
         initFunc: ({ $props, $state, $queries, $q, $ctx }) => 0,
         refName: "sliderCarousel2",
         onMutate: generateOnMutateForSpec("currentSlide", SliderWrapper_Helpers)
+      },
+      {
+        path: "projectPopOver.open",
+        type: "private",
+        variableType: "boolean",
+        initFunc: ({ $props, $state, $queries, $q, $ctx }) => false
       }
     ],
 
@@ -307,70 +296,43 @@ function PlasmicProjects__RenderFunc(props) {
           sty.root
         )}
       >
-        {(() => {
-          try {
-            return $state.projectPopOver.open;
-          } catch (e) {
+        <ProjectPopOver
+          data-plasmic-name={"projectPopOver"}
+          data-plasmic-override={overrides.projectPopOver}
+          className={classNames("__wab_instance", sty.projectPopOver)}
+          onOpenChange={async (...eventArgs) => {
+            generateStateOnChangeProp($state, ["projectPopOver", "open"]).apply(
+              null,
+              eventArgs
+            );
             if (
-              e instanceof TypeError ||
-              e?.plasmicType === "PlasmicUndefinedDataError"
+              eventArgs.length > 1 &&
+              eventArgs[1] &&
+              eventArgs[1]._plasmic_state_init_
             ) {
-              return true;
+              return;
             }
-            throw e;
-          }
-        })() ? (
-          <ProjectPopOver
-            data-plasmic-name={"projectPopOver"}
-            data-plasmic-override={overrides.projectPopOver}
-            className={classNames("__wab_instance", sty.projectPopOver)}
-            onOpen2Change={async (...eventArgs) => {
-              generateStateOnChangeProp($state, [
-                "projectPopOver",
-                "open2"
-              ]).apply(null, eventArgs);
-              if (
-                eventArgs.length > 1 &&
-                eventArgs[1] &&
-                eventArgs[1]._plasmic_state_init_
-              ) {
-                return;
-              }
-            }}
-            onOpenChange2={async (...eventArgs) => {
-              generateStateOnChangeProp($state, [
-                "projectPopOver",
-                "open"
-              ]).apply(null, eventArgs);
-              if (
-                eventArgs.length > 1 &&
-                eventArgs[1] &&
-                eventArgs[1]._plasmic_state_init_
-              ) {
-                return;
-              }
-            }}
-            onProjectNameChange2={async (...eventArgs) => {
-              generateStateOnChangeProp($state, [
-                "projectPopOver",
-                "projectName"
-              ]).apply(null, eventArgs);
-              if (
-                eventArgs.length > 1 &&
-                eventArgs[1] &&
-                eventArgs[1]._plasmic_state_init_
-              ) {
-                return;
-              }
-            }}
-            open={generateStateValueProp($state, ["projectPopOver", "open"])}
-            open2={generateStateValueProp($state, ["projectPopOver", "open2"])}
-            projectName={generateStateValueProp($state, [
+          }}
+          onProjectNameChange2={async (...eventArgs) => {
+            generateStateOnChangeProp($state, [
               "projectPopOver",
               "projectName"
-            ])}
-          />
-        ) : null}
+            ]).apply(null, eventArgs);
+            if (
+              eventArgs.length > 1 &&
+              eventArgs[1] &&
+              eventArgs[1]._plasmic_state_init_
+            ) {
+              return;
+            }
+          }}
+          open={generateStateValueProp($state, ["projectPopOver", "open"])}
+          projectName={generateStateValueProp($state, [
+            "projectPopOver",
+            "projectName"
+          ])}
+        />
+
         {(() => {
           try {
             return !$state.projectPopOver.open;
@@ -645,6 +607,44 @@ function PlasmicProjects__RenderFunc(props) {
                         key={currentIndex}
                         onClick={async event => {
                           const $steps = {};
+                          $steps["updateProjectPopOverOpen"] = true
+                            ? (() => {
+                                const actionArgs = {
+                                  variable: {
+                                    objRoot: $state,
+                                    variablePath: ["projectPopOver", "open"]
+                                  },
+                                  operation: 4
+                                };
+                                return (({
+                                  variable,
+                                  value,
+                                  startIndex,
+                                  deleteCount
+                                }) => {
+                                  if (!variable) {
+                                    return;
+                                  }
+                                  const { objRoot, variablePath } = variable;
+                                  const oldValue = $stateGet(
+                                    objRoot,
+                                    variablePath
+                                  );
+                                  $stateSet(objRoot, variablePath, !oldValue);
+                                  return !oldValue;
+                                })?.apply(null, [actionArgs]);
+                              })()
+                            : undefined;
+                          if (
+                            $steps["updateProjectPopOverOpen"] != null &&
+                            typeof $steps["updateProjectPopOverOpen"] ===
+                              "object" &&
+                            typeof $steps["updateProjectPopOverOpen"].then ===
+                              "function"
+                          ) {
+                            $steps["updateProjectPopOverOpen"] =
+                              await $steps["updateProjectPopOverOpen"];
+                          }
                           $steps["updateProjectPopOverProjectName"] = true
                             ? (() => {
                                 const actionArgs = {
@@ -682,43 +682,6 @@ function PlasmicProjects__RenderFunc(props) {
                           ) {
                             $steps["updateProjectPopOverProjectName"] =
                               await $steps["updateProjectPopOverProjectName"];
-                          }
-                          $steps["updateProjectPopOverProjectName2"] = true
-                            ? (() => {
-                                const actionArgs = {
-                                  variable: {
-                                    objRoot: $state,
-                                    variablePath: ["projectPopOver", "open"]
-                                  },
-                                  operation: 0,
-                                  value: true
-                                };
-                                return (({
-                                  variable,
-                                  value,
-                                  startIndex,
-                                  deleteCount
-                                }) => {
-                                  if (!variable) {
-                                    return;
-                                  }
-                                  const { objRoot, variablePath } = variable;
-                                  $stateSet(objRoot, variablePath, value);
-                                  return value;
-                                })?.apply(null, [actionArgs]);
-                              })()
-                            : undefined;
-                          if (
-                            $steps["updateProjectPopOverProjectName2"] !=
-                              null &&
-                            typeof $steps[
-                              "updateProjectPopOverProjectName2"
-                            ] === "object" &&
-                            typeof $steps["updateProjectPopOverProjectName2"]
-                              .then === "function"
-                          ) {
-                            $steps["updateProjectPopOverProjectName2"] =
-                              await $steps["updateProjectPopOverProjectName2"];
                           }
                         }}
                       >
@@ -883,6 +846,49 @@ function PlasmicProjects__RenderFunc(props) {
                             key={currentIndex}
                             onClick={async event => {
                               const $steps = {};
+                              $steps["updateProjectPopOverOpen"] = true
+                                ? (() => {
+                                    const actionArgs = {
+                                      variable: {
+                                        objRoot: $state,
+                                        variablePath: ["projectPopOver", "open"]
+                                      },
+                                      operation: 4
+                                    };
+                                    return (({
+                                      variable,
+                                      value,
+                                      startIndex,
+                                      deleteCount
+                                    }) => {
+                                      if (!variable) {
+                                        return;
+                                      }
+                                      const { objRoot, variablePath } =
+                                        variable;
+                                      const oldValue = $stateGet(
+                                        objRoot,
+                                        variablePath
+                                      );
+                                      $stateSet(
+                                        objRoot,
+                                        variablePath,
+                                        !oldValue
+                                      );
+                                      return !oldValue;
+                                    })?.apply(null, [actionArgs]);
+                                  })()
+                                : undefined;
+                              if (
+                                $steps["updateProjectPopOverOpen"] != null &&
+                                typeof $steps["updateProjectPopOverOpen"] ===
+                                  "object" &&
+                                typeof $steps["updateProjectPopOverOpen"]
+                                  .then === "function"
+                              ) {
+                                $steps["updateProjectPopOverOpen"] =
+                                  await $steps["updateProjectPopOverOpen"];
+                              }
                               $steps["updateProjectPopOverProjectName"] = true
                                 ? (() => {
                                     const actionArgs = {
@@ -924,47 +930,6 @@ function PlasmicProjects__RenderFunc(props) {
                                 $steps["updateProjectPopOverProjectName"] =
                                   await $steps[
                                     "updateProjectPopOverProjectName"
-                                  ];
-                              }
-                              $steps["updateProjectPopOverProjectName2"] = true
-                                ? (() => {
-                                    const actionArgs = {
-                                      variable: {
-                                        objRoot: $state,
-                                        variablePath: ["projectPopOver", "open"]
-                                      },
-                                      operation: 0,
-                                      value: true
-                                    };
-                                    return (({
-                                      variable,
-                                      value,
-                                      startIndex,
-                                      deleteCount
-                                    }) => {
-                                      if (!variable) {
-                                        return;
-                                      }
-                                      const { objRoot, variablePath } =
-                                        variable;
-                                      $stateSet(objRoot, variablePath, value);
-                                      return value;
-                                    })?.apply(null, [actionArgs]);
-                                  })()
-                                : undefined;
-                              if (
-                                $steps["updateProjectPopOverProjectName2"] !=
-                                  null &&
-                                typeof $steps[
-                                  "updateProjectPopOverProjectName2"
-                                ] === "object" &&
-                                typeof $steps[
-                                  "updateProjectPopOverProjectName2"
-                                ].then === "function"
-                              ) {
-                                $steps["updateProjectPopOverProjectName2"] =
-                                  await $steps[
-                                    "updateProjectPopOverProjectName2"
                                   ];
                               }
                             }}
@@ -1077,6 +1042,40 @@ function PlasmicProjects__RenderFunc(props) {
                 key={currentIndex}
                 onClick={async event => {
                   const $steps = {};
+                  $steps["updateProjectPopOverOpen"] = true
+                    ? (() => {
+                        const actionArgs = {
+                          variable: {
+                            objRoot: $state,
+                            variablePath: ["projectPopOver", "open"]
+                          },
+                          operation: 4
+                        };
+                        return (({
+                          variable,
+                          value,
+                          startIndex,
+                          deleteCount
+                        }) => {
+                          if (!variable) {
+                            return;
+                          }
+                          const { objRoot, variablePath } = variable;
+                          const oldValue = $stateGet(objRoot, variablePath);
+                          $stateSet(objRoot, variablePath, !oldValue);
+                          return !oldValue;
+                        })?.apply(null, [actionArgs]);
+                      })()
+                    : undefined;
+                  if (
+                    $steps["updateProjectPopOverOpen"] != null &&
+                    typeof $steps["updateProjectPopOverOpen"] === "object" &&
+                    typeof $steps["updateProjectPopOverOpen"].then ===
+                      "function"
+                  ) {
+                    $steps["updateProjectPopOverOpen"] =
+                      await $steps["updateProjectPopOverOpen"];
+                  }
                   $steps["updateProjectPopOverProjectName"] = true
                     ? (() => {
                         const actionArgs = {
@@ -1111,41 +1110,6 @@ function PlasmicProjects__RenderFunc(props) {
                   ) {
                     $steps["updateProjectPopOverProjectName"] =
                       await $steps["updateProjectPopOverProjectName"];
-                  }
-                  $steps["updateProjectPopOverProjectName2"] = true
-                    ? (() => {
-                        const actionArgs = {
-                          variable: {
-                            objRoot: $state,
-                            variablePath: ["projectPopOver", "open"]
-                          },
-                          operation: 0,
-                          value: true
-                        };
-                        return (({
-                          variable,
-                          value,
-                          startIndex,
-                          deleteCount
-                        }) => {
-                          if (!variable) {
-                            return;
-                          }
-                          const { objRoot, variablePath } = variable;
-                          $stateSet(objRoot, variablePath, value);
-                          return value;
-                        })?.apply(null, [actionArgs]);
-                      })()
-                    : undefined;
-                  if (
-                    $steps["updateProjectPopOverProjectName2"] != null &&
-                    typeof $steps["updateProjectPopOverProjectName2"] ===
-                      "object" &&
-                    typeof $steps["updateProjectPopOverProjectName2"].then ===
-                      "function"
-                  ) {
-                    $steps["updateProjectPopOverProjectName2"] =
-                      await $steps["updateProjectPopOverProjectName2"];
                   }
                 }}
               >

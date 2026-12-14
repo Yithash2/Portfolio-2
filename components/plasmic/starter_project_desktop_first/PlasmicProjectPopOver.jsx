@@ -20,6 +20,7 @@ import {
   generateOnMutateForSpec,
   generateStateOnChangePropForCodeComponents,
   generateStateValueProp,
+  get as $stateGet,
   hasVariant,
   initializeCodeComponentStates,
   set as $stateSet,
@@ -54,14 +55,13 @@ function wrapQueriesWithLoadingProxy($q) {
 
 createPlasmicElementProxy;
 
-export const PlasmicProjectPopOver__VariantProps = new Array("open");
+export const PlasmicProjectPopOver__VariantProps = new Array();
 
 export const PlasmicProjectPopOver__ArgProps = new Array(
   "projectName",
   "onProjectNameChange2",
-  "onOpenChange2",
-  "open2",
-  "onOpen2Change"
+  "open",
+  "onOpenChange"
 );
 
 const $$ = {
@@ -122,25 +122,18 @@ const serverQueryTree = {
       onChangeProp: "onProjectNameChange2"
     },
     {
-      path: "open",
-      type: "writable",
-      variableType: "variant",
-      valueProp: "open",
-      onChangeProp: "onOpenChange2"
-    },
-    {
-      path: "open2",
-      type: "writable",
-      variableType: "boolean",
-      valueProp: "open2",
-      onChangeProp: "onOpen2Change"
-    },
-    {
       path: "sliderCarousel.currentSlide",
       type: "private",
       variableType: "number",
       initFunc: ({ $props, $state, $queries, $q, $ctx }) => 0,
       refName: "sliderCarousel"
+    },
+    {
+      path: "open",
+      type: "writable",
+      variableType: "boolean",
+      valueProp: "open",
+      onChangeProp: "onOpenChange"
     }
   ],
 
@@ -184,26 +177,19 @@ function PlasmicProjectPopOver__RenderFunc(props) {
         onChangeProp: "onProjectNameChange2"
       },
       {
-        path: "open",
-        type: "writable",
-        variableType: "variant",
-        valueProp: "open",
-        onChangeProp: "onOpenChange2"
-      },
-      {
-        path: "open2",
-        type: "writable",
-        variableType: "boolean",
-        valueProp: "open2",
-        onChangeProp: "onOpen2Change"
-      },
-      {
         path: "sliderCarousel.currentSlide",
         type: "private",
         variableType: "number",
         initFunc: ({ $props, $state, $queries, $q, $ctx }) => 0,
         refName: "sliderCarousel",
         onMutate: generateOnMutateForSpec("currentSlide", SliderWrapper_Helpers)
+      },
+      {
+        path: "open",
+        type: "writable",
+        variableType: "boolean",
+        valueProp: "open",
+        onChangeProp: "onOpenChange"
       }
     ],
 
@@ -249,16 +235,13 @@ function PlasmicProjectPopOver__RenderFunc(props) {
         "plasmic_default_styles",
         "plasmic_mixins",
         styleTokensClassNames,
-        sty.root,
-        { [sty.rootopen]: hasVariant($state, "open", "open") }
+        sty.root
       )}
     >
       <SquareRoundedXFilledIcon
         data-plasmic-name={"svg"}
         data-plasmic-override={overrides.svg}
-        className={classNames("all", sty.svg, {
-          [sty.svgopen]: hasVariant($state, "open", "open")
-        })}
+        className={classNames("all", sty.svg)}
         onClick={async event => {
           const $steps = {};
           $steps["updateOpen"] = true
@@ -268,7 +251,7 @@ function PlasmicProjectPopOver__RenderFunc(props) {
                     objRoot: $state,
                     variablePath: ["open"]
                   },
-                  operation: 0,
+                  operation: 4,
                   value: false
                 };
                 return (({ variable, value, startIndex, deleteCount }) => {
@@ -276,8 +259,9 @@ function PlasmicProjectPopOver__RenderFunc(props) {
                     return;
                   }
                   const { objRoot, variablePath } = variable;
-                  $stateSet(objRoot, variablePath, value);
-                  return value;
+                  const oldValue = $stateGet(objRoot, variablePath);
+                  $stateSet(objRoot, variablePath, !oldValue);
+                  return !oldValue;
                 })?.apply(null, [actionArgs]);
               })()
             : undefined;
@@ -295,20 +279,10 @@ function PlasmicProjectPopOver__RenderFunc(props) {
       <section
         data-plasmic-name={"section"}
         data-plasmic-override={overrides.section}
-        className={classNames("all", sty.section, {
-          [sty.sectionopen]: hasVariant($state, "open", "open")
-        })}
+        className={classNames("all", sty.section)}
       >
-        <div
-          className={classNames("all", sty.freeBox___5L2Z, {
-            [sty.freeBoxopen___5L2ZxznOk]: hasVariant($state, "open", "open")
-          })}
-        >
-          <div
-            className={classNames("all", sty.freeBox__w08CU, {
-              [sty.freeBoxopen__w08CUxznOk]: hasVariant($state, "open", "open")
-            })}
-          >
+        <div className={classNames("all", sty.freeBox___5L2Z)}>
+          <div className={classNames("all", sty.freeBox__w08CU)}>
             <h1
               data-plasmic-name={"h1"}
               data-plasmic-override={overrides.h1}
@@ -317,8 +291,7 @@ function PlasmicProjectPopOver__RenderFunc(props) {
                 "h1",
                 "h1__vjKrf",
                 "__wab_text",
-                sty.h1,
-                { [sty.h1open]: hasVariant($state, "open", "open") }
+                sty.h1
               )}
             >
               {hasVariant(globalVariants, "screen", "mobileOnly") ? (
@@ -343,32 +316,11 @@ function PlasmicProjectPopOver__RenderFunc(props) {
             </h1>
           </div>
         </div>
-        <div
-          className={classNames("all", sty.freeBox__w8Nd, {
-            [sty.freeBoxopen__w8NdXznOk]: hasVariant($state, "open", "open")
-          })}
-        >
-          <div
-            className={classNames("all", sty.freeBox__urRcR, {
-              [sty.freeBoxopen__urRcRxznOk]: hasVariant($state, "open", "open")
-            })}
-          >
-            <div
-              className={classNames("all", sty.freeBox__gyke, {
-                [sty.freeBoxopen__gykeXznOk]: hasVariant($state, "open", "open")
-              })}
-            >
-              <div
-                className={classNames("all", sty.freeBox__qWZt0, {
-                  [sty.freeBoxopen__qWZt0XznOk]: hasVariant(
-                    $state,
-                    "open",
-                    "open"
-                  )
-                })}
-              >
+        <div className={classNames("all", sty.freeBox__w8Nd)}>
+          <div className={classNames("all", sty.freeBox__urRcR)}>
+            <div className={classNames("all", sty.freeBox__gyke)}>
+              <div className={classNames("all", sty.freeBox__qWZt0)}>
                 {(
-                  hasVariant($state, "open", "open") &&
                   hasVariant(globalVariants, "screen", "mobileOnly")
                     ? (() => {
                         try {
@@ -386,67 +338,35 @@ function PlasmicProjectPopOver__RenderFunc(props) {
                           throw e;
                         }
                       })()
-                    : hasVariant($state, "open", "open")
-                      ? (() => {
-                          try {
-                            return (
-                              $q.query.data[0].data.trailer == "" ||
-                              $q.query.data[0].data.trailer == null
-                            );
-                          } catch (e) {
-                            if (
-                              e instanceof TypeError ||
-                              e?.plasmicType === "PlasmicUndefinedDataError"
-                            ) {
-                              return true;
-                            }
-                            throw e;
+                    : (() => {
+                        try {
+                          return (
+                            $q.query.data[0].data.trailer == "" ||
+                            $q.query.data[0].data.trailer == null
+                          );
+                        } catch (e) {
+                          if (
+                            e instanceof TypeError ||
+                            e?.plasmicType === "PlasmicUndefinedDataError"
+                          ) {
+                            return true;
                           }
-                        })()
-                      : (() => {
-                          try {
-                            return $q.query.data[0].data.trailer != null;
-                          } catch (e) {
-                            if (
-                              e instanceof TypeError ||
-                              e?.plasmicType === "PlasmicUndefinedDataError"
-                            ) {
-                              return true;
-                            }
-                            throw e;
-                          }
-                        })()
+                          throw e;
+                        }
+                      })()
                 ) ? (
                   <PlasmicImg__
                     alt={""}
-                    className={classNames(sty.img___0FvI8, {
-                      [sty.imgopen___0FvI8XznOk]: hasVariant(
-                        $state,
-                        "open",
-                        "open"
-                      )
-                    })}
-                    displayHeight={
-                      hasVariant($state, "open", "open") ? "auto" : "auto"
-                    }
-                    displayMaxHeight={
-                      hasVariant($state, "open", "open") ? "none" : "none"
-                    }
-                    displayMaxWidth={
-                      hasVariant($state, "open", "open") ? "none" : "85%"
-                    }
+                    className={classNames(sty.img___0FvI8)}
+                    displayHeight={"auto"}
+                    displayMaxHeight={"none"}
+                    displayMaxWidth={"none"}
                     displayMinHeight={"0"}
                     displayMinWidth={"0"}
-                    displayWidth={
-                      hasVariant($state, "open", "open") ? "100%" : "auto"
-                    }
-                    format={
-                      hasVariant($state, "open", "open") ? "png" : undefined
-                    }
+                    displayWidth={"100%"}
+                    format={"png"}
                     loading={"lazy"}
-                    quality={
-                      hasVariant($state, "open", "open") ? 100 : undefined
-                    }
+                    quality={100}
                     src={(() => {
                       try {
                         return $q.query.data[0].data.projectIcon.url;
@@ -463,7 +383,6 @@ function PlasmicProjectPopOver__RenderFunc(props) {
                   />
                 ) : null}
                 {(
-                  hasVariant($state, "open", "open") &&
                   hasVariant(globalVariants, "screen", "mobileOnly")
                     ? (() => {
                         try {
@@ -478,67 +397,35 @@ function PlasmicProjectPopOver__RenderFunc(props) {
                           throw e;
                         }
                       })()
-                    : hasVariant($state, "open", "open")
-                      ? (() => {
-                          try {
-                            return $q.query.data[0].data.trailer != null;
-                          } catch (e) {
-                            if (
-                              e instanceof TypeError ||
-                              e?.plasmicType === "PlasmicUndefinedDataError"
-                            ) {
-                              return true;
-                            }
-                            throw e;
+                    : (() => {
+                        try {
+                          return $q.query.data[0].data.trailer != null;
+                        } catch (e) {
+                          if (
+                            e instanceof TypeError ||
+                            e?.plasmicType === "PlasmicUndefinedDataError"
+                          ) {
+                            return true;
                           }
-                        })()
-                      : (() => {
-                          try {
-                            return (
-                              $q.query.data[0].data.trailer != "" &&
-                              $q.query.data[0].data.trailer != null
-                            );
-                          } catch (e) {
-                            if (
-                              e instanceof TypeError ||
-                              e?.plasmicType === "PlasmicUndefinedDataError"
-                            ) {
-                              return true;
-                            }
-                            throw e;
-                          }
-                        })()
+                          throw e;
+                        }
+                      })()
                 ) ? (
                   <YouTube
                     data-plasmic-name={"youTube"}
                     data-plasmic-override={overrides.youTube}
-                    autoplay={
-                      hasVariant($state, "open", "open") ? true : undefined
-                    }
-                    className={classNames("__wab_instance", sty.youTube, {
-                      [sty.youTubeopen]: hasVariant($state, "open", "open")
-                    })}
-                    color={
-                      hasVariant($state, "open", "open") ? "white" : undefined
-                    }
-                    controls={
-                      hasVariant($state, "open", "open") ? true : undefined
-                    }
-                    disablekb={
-                      hasVariant($state, "open", "open") ? true : undefined
-                    }
-                    fs={hasVariant($state, "open", "open") ? true : undefined}
-                    loop={hasVariant($state, "open", "open") ? true : undefined}
-                    modestbranding={
-                      hasVariant($state, "open", "open") ? false : undefined
-                    }
-                    mute={hasVariant($state, "open", "open") ? true : undefined}
-                    playsinline={
-                      hasVariant($state, "open", "open") ? true : undefined
-                    }
-                    rel={hasVariant($state, "open", "open") ? false : undefined}
+                    autoplay={true}
+                    className={classNames("__wab_instance", sty.youTube)}
+                    color={"white"}
+                    controls={true}
+                    disablekb={true}
+                    fs={true}
+                    loop={true}
+                    modestbranding={false}
+                    mute={true}
+                    playsinline={true}
+                    rel={false}
                     videoId={
-                      hasVariant($state, "open", "open") &&
                       hasVariant(globalVariants, "screen", "mobileOnly")
                         ? (() => {
                             try {
@@ -555,77 +442,42 @@ function PlasmicProjectPopOver__RenderFunc(props) {
                               throw e;
                             }
                           })()
-                        : hasVariant($state, "open", "open")
-                          ? (() => {
-                              try {
-                                return $q.query.data[0].data.trailer;
-                              } catch (e) {
-                                if (
-                                  e instanceof TypeError ||
-                                  e?.plasmicType === "PlasmicUndefinedDataError"
-                                ) {
-                                  return undefined;
-                                }
-                                throw e;
+                        : (() => {
+                            try {
+                              return $q.query.data[0].data.trailer;
+                            } catch (e) {
+                              if (
+                                e instanceof TypeError ||
+                                e?.plasmicType === "PlasmicUndefinedDataError"
+                              ) {
+                                return undefined;
                               }
-                            })()
-                          : "R6MeLqRQzYw"
+                              throw e;
+                            }
+                          })()
                     }
                   />
                 ) : null}
               </div>
-              <div
-                className={classNames("all", sty.freeBox__r0JSd, {
-                  [sty.freeBoxopen__r0JSdxznOk]: hasVariant(
-                    $state,
-                    "open",
-                    "open"
-                  )
-                })}
-              >
-                <div
-                  className={classNames("all", sty.freeBox__bVhWp, {
-                    [sty.freeBoxopen__bVhWpxznOk]: hasVariant(
-                      $state,
-                      "open",
-                      "open"
-                    )
-                  })}
-                >
+              <div className={classNames("all", sty.freeBox__r0JSd)}>
+                <div className={classNames("all", sty.freeBox__bVhWp)}>
                   <div
                     className={classNames(
                       "all",
                       "__wab_text",
-                      sty.text___2Q9D0,
-                      {
-                        [sty.textopen___2Q9D0XznOk]: hasVariant(
-                          $state,
-                          "open",
-                          "open"
-                        )
-                      }
+                      sty.text___2Q9D0
                     )}
                   >
-                    {hasVariant($state, "open", "open")
-                      ? "D\u00e9but"
-                      : "START"}
+                    {"D\u00e9but"}
                   </div>
                   <div
                     className={classNames(
                       "all",
                       "__wab_text",
-                      sty.text___1RpoP,
-                      {
-                        [sty.textopen___1RpoPxznOk]: hasVariant(
-                          $state,
-                          "open",
-                          "open"
-                        )
-                      }
+                      sty.text___1RpoP
                     )}
                   >
-                    {hasVariant($state, "open", "open") &&
-                    hasVariant(globalVariants, "screen", "mobileOnly") ? (
+                    {hasVariant(globalVariants, "screen", "mobileOnly") ? (
                       <React.Fragment>
                         {new Intl.DateTimeFormat("fr-FR", {
                           day: "2-digit",
@@ -636,7 +488,7 @@ function PlasmicProjectPopOver__RenderFunc(props) {
                           new Date($q.query.data[0].data.newField.newField)
                         )}
                       </React.Fragment>
-                    ) : hasVariant($state, "open", "open") ? (
+                    ) : (
                       <React.Fragment>
                         {new Intl.DateTimeFormat("fr-FR", {
                           day: "2-digit",
@@ -647,132 +499,51 @@ function PlasmicProjectPopOver__RenderFunc(props) {
                           new Date($q.query.data[0].data.newField.newField)
                         )}
                       </React.Fragment>
+                    )}
+                  </div>
+                </div>
+                <div className={classNames("all", sty.freeBox__bar45)}>
+                  <div
+                    className={classNames("all", "__wab_text", sty.text__sdGzd)}
+                  >
+                    {"Fin"}
+                  </div>
+                  <div
+                    className={classNames("all", "__wab_text", sty.text__siFAx)}
+                  >
+                    {hasVariant(globalVariants, "screen", "mobileOnly") ? (
+                      <React.Fragment>
+                        {$q.query.data?.[0]?.data?.newField?.hasEnded
+                          ? new Intl.DateTimeFormat("fr-FR", {
+                              day: "2-digit",
+                              month: "2-digit",
+                              year: "2-digit",
+                              timeZone: "UTC"
+                            }).format(
+                              new Date($q.query.data[0].data.newField.newField2)
+                            )
+                          : "..."}
+                      </React.Fragment>
                     ) : (
                       <React.Fragment>
-                        {new Date($q.query.data[0].data.newField.newField)
-                          .toISOString()
-                          .slice(0, 10)}
+                        {$q.query.data?.[0]?.data?.newField?.hasEnded
+                          ? new Intl.DateTimeFormat("fr-FR", {
+                              day: "2-digit",
+                              month: "2-digit",
+                              year: "numeric",
+                              timeZone: "UTC"
+                            }).format(
+                              new Date($q.query.data[0].data.newField.newField2)
+                            )
+                          : "..."}
                       </React.Fragment>
                     )}
                   </div>
                 </div>
-                {(
-                  hasVariant($state, "open", "open")
-                    ? true
-                    : (() => {
-                        try {
-                          return $q.query.data[0].data.newField.hasEnded;
-                        } catch (e) {
-                          if (
-                            e instanceof TypeError ||
-                            e?.plasmicType === "PlasmicUndefinedDataError"
-                          ) {
-                            return true;
-                          }
-                          throw e;
-                        }
-                      })()
-                ) ? (
-                  <div
-                    className={classNames("all", sty.freeBox__bar45, {
-                      [sty.freeBoxopen__bar45XznOk]: hasVariant(
-                        $state,
-                        "open",
-                        "open"
-                      )
-                    })}
-                  >
-                    <div
-                      className={classNames(
-                        "all",
-                        "__wab_text",
-                        sty.text__sdGzd,
-                        {
-                          [sty.textopen__sdGzdxznOk]: hasVariant(
-                            $state,
-                            "open",
-                            "open"
-                          )
-                        }
-                      )}
-                    >
-                      {hasVariant($state, "open", "open") ? "Fin" : "END"}
-                    </div>
-                    <div
-                      className={classNames(
-                        "all",
-                        "__wab_text",
-                        sty.text__siFAx,
-                        {
-                          [sty.textopen__siFAxXznOk]: hasVariant(
-                            $state,
-                            "open",
-                            "open"
-                          )
-                        }
-                      )}
-                    >
-                      {hasVariant($state, "open", "open") &&
-                      hasVariant(globalVariants, "screen", "mobileOnly") ? (
-                        <React.Fragment>
-                          {$q.query.data?.[0]?.data?.newField?.hasEnded
-                            ? new Intl.DateTimeFormat("fr-FR", {
-                                day: "2-digit",
-                                month: "2-digit",
-                                year: "2-digit",
-                                timeZone: "UTC"
-                              }).format(
-                                new Date(
-                                  $q.query.data[0].data.newField.newField2
-                                )
-                              )
-                            : "..."}
-                        </React.Fragment>
-                      ) : hasVariant($state, "open", "open") ? (
-                        <React.Fragment>
-                          {$q.query.data?.[0]?.data?.newField?.hasEnded
-                            ? new Intl.DateTimeFormat("fr-FR", {
-                                day: "2-digit",
-                                month: "2-digit",
-                                year: "numeric",
-                                timeZone: "UTC"
-                              }).format(
-                                new Date(
-                                  $q.query.data[0].data.newField.newField2
-                                )
-                              )
-                            : "..."}
-                        </React.Fragment>
-                      ) : (
-                        <React.Fragment>
-                          {new Date($q.query.data[0].data.newField.newField2)
-                            .toISOString()
-                            .slice(0, 10)}
-                        </React.Fragment>
-                      )}
-                    </div>
-                  </div>
-                ) : null}
               </div>
             </div>
-            <div
-              className={classNames("all", sty.freeBox__qkTv5, {
-                [sty.freeBoxopen__qkTv5XznOk]: hasVariant(
-                  $state,
-                  "open",
-                  "open"
-                )
-              })}
-            >
-              <div
-                className={classNames("all", sty.freeBox__uGyEc, {
-                  [sty.freeBoxopen__uGyEcXznOk]: hasVariant(
-                    $state,
-                    "open",
-                    "open"
-                  )
-                })}
-              >
+            <div className={classNames("all", sty.freeBox__qkTv5)}>
+              <div className={classNames("all", sty.freeBox__uGyEc)}>
                 {(_par => (!_par ? [] : Array.isArray(_par) ? _par : [_par]))(
                   (() => {
                     try {
@@ -792,13 +563,7 @@ function PlasmicProjectPopOver__RenderFunc(props) {
                   const currentIndex = __plasmic_idx_0;
                   return (
                     <div
-                      className={classNames("all", sty.freeBox__sitOv, {
-                        [sty.freeBoxopen__sitOvXznOk]: hasVariant(
-                          $state,
-                          "open",
-                          "open"
-                        )
-                      })}
+                      className={classNames("all", sty.freeBox__sitOv)}
                       key={currentIndex}
                     >
                       <PlasmicLink__
@@ -807,14 +572,7 @@ function PlasmicProjectPopOver__RenderFunc(props) {
                           "a",
                           "a__vjKrf",
                           "__wab_text",
-                          sty.link__trHxi,
-                          {
-                            [sty.linkopen__trHxiXznOk]: hasVariant(
-                              $state,
-                              "open",
-                              "open"
-                            )
-                          }
+                          sty.link__trHxi
                         )}
                         component={Link}
                         href={(() => {
@@ -853,11 +611,7 @@ function PlasmicProjectPopOver__RenderFunc(props) {
                   );
                 })}
               </div>
-              <div
-                className={classNames("all", "__wab_text", sty.text__b7YsR, {
-                  [sty.textopen__b7YsRxznOk]: hasVariant($state, "open", "open")
-                })}
-              >
+              <div className={classNames("all", "__wab_text", sty.text__b7YsR)}>
                 <div
                   className={"__wab_expr_html_text"}
                   dangerouslySetInnerHTML={{
@@ -878,7 +632,6 @@ function PlasmicProjectPopOver__RenderFunc(props) {
                 />
               </div>
               {(
-                hasVariant($state, "open", "open") &&
                 hasVariant(globalVariants, "screen", "mobileOnly")
                   ? true
                   : (() => {
@@ -898,15 +651,7 @@ function PlasmicProjectPopOver__RenderFunc(props) {
                       }
                     })()
               ) ? (
-                <div
-                  className={classNames("all", sty.freeBox___5S8Ps, {
-                    [sty.freeBoxopen___5S8PsXznOk]: hasVariant(
-                      $state,
-                      "open",
-                      "open"
-                    )
-                  })}
-                >
+                <div className={classNames("all", sty.freeBox___5S8Ps)}>
                   {(_par => (!_par ? [] : Array.isArray(_par) ? _par : [_par]))(
                     (() => {
                       try {
@@ -935,14 +680,7 @@ function PlasmicProjectPopOver__RenderFunc(props) {
                             "a",
                             "a__vjKrf",
                             "__wab_text",
-                            sty.link___5Fhfc,
-                            {
-                              [sty.linkopen___5FhfcXznOk]: hasVariant(
-                                $state,
-                                "open",
-                                "open"
-                              )
-                            }
+                            sty.link___5Fhfc
                           )}
                           component={Link}
                           href={(() => {
@@ -985,7 +723,6 @@ function PlasmicProjectPopOver__RenderFunc(props) {
             </div>
           </div>
           {(
-            hasVariant($state, "open", "open") &&
             hasVariant(globalVariants, "screen", "mobileOnly")
               ? true
               : (() => {
@@ -1004,13 +741,13 @@ function PlasmicProjectPopOver__RenderFunc(props) {
           )
             ? (() => {
                 const child$Props = {
-                  adaptiveHeight:
-                    hasVariant($state, "open", "open") &&
-                    hasVariant(globalVariants, "screen", "mobileOnly")
-                      ? false
-                      : hasVariant($state, "open", "open")
-                        ? false
-                        : false,
+                  adaptiveHeight: hasVariant(
+                    globalVariants,
+                    "screen",
+                    "mobileOnly"
+                  )
+                    ? false
+                    : false,
                   arrows: true,
                   autoplay: true,
                   beforeChange: async (...eventArgs) => {
@@ -1021,14 +758,10 @@ function PlasmicProjectPopOver__RenderFunc(props) {
                       SliderWrapper_Helpers
                     ).apply(null, eventArgs);
                   },
-                  centerMode: hasVariant($state, "open", "open") ? false : true,
-                  centerPadding: hasVariant($state, "open", "open")
-                    ? "5em"
-                    : undefined,
-                  className: classNames("__wab_instance", sty.sliderCarousel, {
-                    [sty.sliderCarouselopen]: hasVariant($state, "open", "open")
-                  }),
-                  dots: hasVariant($state, "open", "open") ? false : false,
+                  centerMode: true,
+                  centerPadding: "5em",
+                  className: classNames("__wab_instance", sty.sliderCarousel),
+                  dots: false,
                   initialSlide: generateStateValueProp($state, [
                     "sliderCarousel",
                     "currentSlide"
@@ -1037,33 +770,31 @@ function PlasmicProjectPopOver__RenderFunc(props) {
                     $refs["sliderCarousel"] = ref;
                   },
                   sliderScopeClassName: sty["sliderCarousel__slider"],
-                  slidesToShow:
-                    hasVariant($state, "open", "open") &&
-                    hasVariant(globalVariants, "screen", "mobileOnly")
-                      ? 1
-                      : (() => {
-                          var count =
-                            $q.query?.data[0]?.data?.projectImages?.length;
-                          if (count > 3) {
-                            return 3;
-                          } else {
-                            return count;
-                          }
-                        })(),
-                  variableWidth:
-                    hasVariant($state, "open", "open") &&
-                    hasVariant(globalVariants, "screen", "mobileOnly")
-                      ? true
-                      : hasVariant($state, "open", "open")
-                        ? true
-                        : undefined,
-                  vertical:
-                    hasVariant($state, "open", "open") &&
-                    hasVariant(globalVariants, "screen", "mobileOnly")
-                      ? true
-                      : hasVariant($state, "open", "open")
-                        ? false
-                        : false
+                  slidesToShow: hasVariant(
+                    globalVariants,
+                    "screen",
+                    "mobileOnly"
+                  )
+                    ? 1
+                    : (() => {
+                        var count =
+                          $q.query?.data[0]?.data?.projectImages?.length;
+                        if (count > 3) {
+                          return 3;
+                        } else {
+                          return count;
+                        }
+                      })(),
+                  variableWidth: hasVariant(
+                    globalVariants,
+                    "screen",
+                    "mobileOnly"
+                  )
+                    ? true
+                    : true,
+                  vertical: hasVariant(globalVariants, "screen", "mobileOnly")
+                    ? true
+                    : false
                 };
                 initializeCodeComponentStates(
                   $state,
@@ -1105,63 +836,46 @@ function PlasmicProjectPopOver__RenderFunc(props) {
                       return (
                         <PlasmicImg__
                           alt={""}
-                          className={classNames(sty.img__qpXfa, {
-                            [sty.imgopen__qpXfaxznOk]: hasVariant(
-                              $state,
-                              "open",
-                              "open"
-                            )
-                          })}
+                          className={classNames(sty.img__qpXfa)}
                           displayHeight={"auto"}
                           displayMaxHeight={"none"}
                           displayMaxWidth={"100%"}
                           displayMinHeight={"0"}
                           displayMinWidth={"0"}
                           displayWidth={"auto"}
-                          height={
-                            hasVariant($state, "open", "open")
-                              ? "400"
-                              : undefined
-                          }
+                          height={"400"}
                           key={currentIndex}
                           loading={"lazy"}
-                          src={
-                            hasVariant($state, "open", "open")
-                              ? (() => {
-                                  try {
-                                    return currentItem.projectImg.url;
-                                  } catch (e) {
-                                    if (
-                                      e instanceof TypeError ||
-                                      e?.plasmicType ===
-                                        "PlasmicUndefinedDataError"
-                                    ) {
-                                      return undefined;
-                                    }
-                                    throw e;
-                                  }
-                                })()
-                              : undefined
-                          }
-                          width={
-                            hasVariant($state, "open", "open")
-                              ? (() => {
-                                  try {
-                                    return currentItem.projectImg.imageMeta
-                                      .width;
-                                  } catch (e) {
-                                    if (
-                                      e instanceof TypeError ||
-                                      e?.plasmicType ===
-                                        "PlasmicUndefinedDataError"
-                                    ) {
-                                      return undefined;
-                                    }
-                                    throw e;
-                                  }
-                                })()
-                              : undefined
-                          }
+                          src={(() => {
+                            try {
+                              return currentItem.projectImg.url;
+                            } catch (e) {
+                              if (
+                                e instanceof TypeError ||
+                                e?.plasmicType === "PlasmicUndefinedDataError"
+                              ) {
+                                return undefined;
+                              }
+                              throw e;
+                            }
+                          })()}
+                          width={(() => {
+                            try {
+                              return (
+                                (currentItem.projectImg.imageMeta.width /
+                                  currentItem.projectImg.imageMeta.height) *
+                                400
+                              );
+                            } catch (e) {
+                              if (
+                                e instanceof TypeError ||
+                                e?.plasmicType === "PlasmicUndefinedDataError"
+                              ) {
+                                return undefined;
+                              }
+                              throw e;
+                            }
+                          })()}
                         />
                       );
                     })}
