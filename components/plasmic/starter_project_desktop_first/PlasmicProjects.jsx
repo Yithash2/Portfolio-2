@@ -504,15 +504,10 @@ function PlasmicProjects__RenderFunc(props) {
                 >
                   {"CV"}
                 </PlasmicLink__>
-                <PlasmicLink__
-                  className={classNames(
-                    "all",
-                    "a",
-                    "a__vjKrf",
-                    sty.link__cbaO7
-                  )}
-                  component={Link}
-                  legacyBehavior={false}
+                <BrandGithubFilledIcon
+                  data-plasmic-name={"svg"}
+                  data-plasmic-override={overrides.svg}
+                  className={classNames("all", sty.svg)}
                   onClick={async event => {
                     const $steps = {};
                     $steps["goToHttpsGithubComYithash2"] = true
@@ -545,15 +540,8 @@ function PlasmicProjects__RenderFunc(props) {
                         await $steps["goToHttpsGithubComYithash2"];
                     }
                   }}
-                  platform={"nextjs"}
-                >
-                  <BrandGithubFilledIcon
-                    data-plasmic-name={"svg"}
-                    data-plasmic-override={overrides.svg}
-                    className={classNames("all", sty.svg)}
-                    role={"img"}
-                  />
-                </PlasmicLink__>
+                  role={"img"}
+                />
               </React.Fragment>
             }
             openButton={

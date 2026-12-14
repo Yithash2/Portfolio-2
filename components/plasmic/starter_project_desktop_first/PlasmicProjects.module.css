@@ -150,18 +150,12 @@
   border-radius: 7px;
   padding: 8px;
 }
-.link__cbaO7 {
-  animation: none;
-  display: flex;
-  color: #000000;
-}
 .svg {
   animation: none;
   object-fit: cover;
   max-width: 100%;
   width: 64px;
   height: 64px;
-  flex-shrink: 0;
 }
 .freeBox__xOnRu {
   display: flex;
