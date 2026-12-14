@@ -599,6 +599,11 @@
   flex-direction: column;
   justify-content: center;
   align-items: stretch;
+  width: auto;
+  height: 400px;
+  flex-wrap: nowrap;
+  align-content: stretch;
+  flex-shrink: 0;
 }
 @media (min-width: 0px) and (max-width: 768px) {
   .sliderCarousel:global(.__wab_instance) {

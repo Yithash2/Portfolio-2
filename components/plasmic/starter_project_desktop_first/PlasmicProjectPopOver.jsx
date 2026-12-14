@@ -741,6 +741,7 @@ function PlasmicProjectPopOver__RenderFunc(props) {
           )
             ? (() => {
                 const child$Props = {
+                  accessibility: true,
                   adaptiveHeight: hasVariant(
                     globalVariants,
                     "screen",
@@ -758,40 +759,42 @@ function PlasmicProjectPopOver__RenderFunc(props) {
                       SliderWrapper_Helpers
                     ).apply(null, eventArgs);
                   },
-                  centerMode: true,
+                  centerMode: false,
                   centerPadding: "5em",
                   className: classNames("__wab_instance", sty.sliderCarousel),
                   dots: false,
+                  draggable: false,
+                  fade: false,
+                  focusOnSelect: false,
                   initialSlide: generateStateValueProp($state, [
                     "sliderCarousel",
                     "currentSlide"
                   ]),
+                  lazyLoad: "progressive",
+                  pauseOnDotsHover: false,
+                  pauseOnFocus: false,
                   ref: ref => {
                     $refs["sliderCarousel"] = ref;
                   },
                   sliderScopeClassName: sty["sliderCarousel__slider"],
+                  slidesPerRow: 3,
                   slidesToShow: hasVariant(
                     globalVariants,
                     "screen",
                     "mobileOnly"
                   )
                     ? 1
-                    : (() => {
-                        var count =
-                          $q.query?.data[0]?.data?.projectImages?.length;
-                        if (count > 3) {
-                          return 3;
-                        } else {
-                          return count;
-                        }
-                      })(),
+                    : undefined,
+                  swipeToSlide: false,
+                  useCSS: true,
+                  useTransform: true,
                   variableWidth: hasVariant(
                     globalVariants,
                     "screen",
                     "mobileOnly"
                   )
                     ? true
-                    : true,
+                    : false,
                   vertical: hasVariant(globalVariants, "screen", "mobileOnly")
                     ? true
                     : false
