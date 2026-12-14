@@ -894,78 +894,100 @@ function PlasmicProjectPopOver__RenderFunc(props) {
                   }}
                 />
               </div>
-              <div
-                className={classNames("all", sty.freeBox___5S8Ps, {
-                  [sty.freeBoxopen___5S8PsXznOk]: hasVariant(
-                    $state,
-                    "open",
-                    "open"
-                  )
-                })}
-              >
-                {(_par => (!_par ? [] : Array.isArray(_par) ? _par : [_par]))(
-                  (() => {
-                    try {
-                      return $q.query.data[0].data.links;
-                    } catch (e) {
-                      if (
-                        e instanceof TypeError ||
-                        e?.plasmicType === "PlasmicUndefinedDataError"
-                      ) {
-                        return [];
-                      }
-                      throw e;
-                    }
-                  })()
-                ).map((__plasmic_item_0, __plasmic_idx_0) => {
-                  const currentItem = __plasmic_item_0;
-                  const currentIndex = __plasmic_idx_0;
-                  return (
-                    <PlasmicLink__
-                      className={classNames(
-                        "all",
-                        "a",
-                        "a__vjKrf",
-                        "__wab_text",
-                        sty.link___5Fhfc
-                      )}
-                      component={Link}
-                      href={(() => {
-                        try {
-                          return currentItem.link.link;
-                        } catch (e) {
-                          if (
-                            e instanceof TypeError ||
-                            e?.plasmicType === "PlasmicUndefinedDataError"
-                          ) {
-                            return "https://www.plasmic.app/";
-                          }
-                          throw e;
+              {(
+                hasVariant($state, "open", "open") &&
+                hasVariant(globalVariants, "screen", "mobileOnly")
+                  ? true
+                  : (() => {
+                      try {
+                        return (
+                          $q.query.data[0].data.links.length &&
+                          $q.query.data[0].data.links.length != 0
+                        );
+                      } catch (e) {
+                        if (
+                          e instanceof TypeError ||
+                          e?.plasmicType === "PlasmicUndefinedDataError"
+                        ) {
+                          return true;
                         }
-                      })()}
-                      key={currentIndex}
-                      legacyBehavior={false}
-                      platform={"nextjs"}
-                    >
-                      <React.Fragment>
-                        {(() => {
+                        throw e;
+                      }
+                    })()
+              ) ? (
+                <div
+                  className={classNames("all", sty.freeBox___5S8Ps, {
+                    [sty.freeBoxopen___5S8PsXznOk]: hasVariant(
+                      $state,
+                      "open",
+                      "open"
+                    )
+                  })}
+                >
+                  {(_par => (!_par ? [] : Array.isArray(_par) ? _par : [_par]))(
+                    (() => {
+                      try {
+                        return $q.query.data[0].data.links;
+                      } catch (e) {
+                        if (
+                          e instanceof TypeError ||
+                          e?.plasmicType === "PlasmicUndefinedDataError"
+                        ) {
+                          return [];
+                        }
+                        throw e;
+                      }
+                    })()
+                  ).map((__plasmic_item_0, __plasmic_idx_0) => {
+                    const currentItem = __plasmic_item_0;
+                    const currentIndex = __plasmic_idx_0;
+                    return (
+                      <PlasmicLink__
+                        className={classNames(
+                          "all",
+                          "a",
+                          "a__vjKrf",
+                          "__wab_text",
+                          sty.link___5Fhfc
+                        )}
+                        component={Link}
+                        href={(() => {
                           try {
-                            return currentItem.link.Name;
+                            return currentItem.link.link;
                           } catch (e) {
                             if (
                               e instanceof TypeError ||
                               e?.plasmicType === "PlasmicUndefinedDataError"
                             ) {
-                              return "Some link text";
+                              return `/projects-page`;
                             }
                             throw e;
                           }
                         })()}
-                      </React.Fragment>
-                    </PlasmicLink__>
-                  );
-                })}
-              </div>
+                        key={currentIndex}
+                        legacyBehavior={false}
+                        platform={"nextjs"}
+                      >
+                        <React.Fragment>
+                          {(() => {
+                            try {
+                              return currentItem.link.Name;
+                            } catch (e) {
+                              if (
+                                e instanceof TypeError ||
+                                e?.plasmicType === "PlasmicUndefinedDataError"
+                              ) {
+                                return "link";
+                              }
+                              throw e;
+                            }
+                          })()}
+                        </React.Fragment>
+                      </PlasmicLink__>
+                    );
+                  })}
+                </div>
+              ) : null}
             </div>
           </div>
           {(
