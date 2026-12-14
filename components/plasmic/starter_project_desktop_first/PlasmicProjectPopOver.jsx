@@ -463,7 +463,8 @@ function PlasmicProjectPopOver__RenderFunc(props) {
                   />
                 ) : null}
                 {(
-                  hasVariant($state, "open", "open")
+                  hasVariant($state, "open", "open") &&
+                  hasVariant(globalVariants, "screen", "mobileOnly")
                     ? (() => {
                         try {
                           return $q.query.data[0].data.trailer != null;
@@ -472,27 +473,41 @@ function PlasmicProjectPopOver__RenderFunc(props) {
                             e instanceof TypeError ||
                             e?.plasmicType === "PlasmicUndefinedDataError"
                           ) {
-                            return true;
+                            return false;
                           }
                           throw e;
                         }
                       })()
-                    : (() => {
-                        try {
-                          return (
-                            $q.query.data[0].data.trailer != "" &&
-                            $q.query.data[0].data.trailer != null
-                          );
-                        } catch (e) {
-                          if (
-                            e instanceof TypeError ||
-                            e?.plasmicType === "PlasmicUndefinedDataError"
-                          ) {
-                            return true;
+                    : hasVariant($state, "open", "open")
+                      ? (() => {
+                          try {
+                            return $q.query.data[0].data.trailer != null;
+                          } catch (e) {
+                            if (
+                              e instanceof TypeError ||
+                              e?.plasmicType === "PlasmicUndefinedDataError"
+                            ) {
+                              return true;
+                            }
+                            throw e;
                           }
-                          throw e;
-                        }
-                      })()
+                        })()
+                      : (() => {
+                          try {
+                            return (
+                              $q.query.data[0].data.trailer != "" &&
+                              $q.query.data[0].data.trailer != null
+                            );
+                          } catch (e) {
+                            if (
+                              e instanceof TypeError ||
+                              e?.plasmicType === "PlasmicUndefinedDataError"
+                            ) {
+                              return true;
+                            }
+                            throw e;
+                          }
+                        })()
                 ) ? (
                   <YouTube
                     data-plasmic-name={"youTube"}
@@ -523,10 +538,13 @@ function PlasmicProjectPopOver__RenderFunc(props) {
                     }
                     rel={hasVariant($state, "open", "open") ? false : undefined}
                     videoId={
-                      hasVariant($state, "open", "open")
+                      hasVariant($state, "open", "open") &&
+                      hasVariant(globalVariants, "screen", "mobileOnly")
                         ? (() => {
                             try {
-                              return $q.query.data[0].data.trailer;
+                              return (
+                                $q.query.data[0].data.trailer || "N1E_5i96O4Y"
+                              );
                             } catch (e) {
                               if (
                                 e instanceof TypeError ||
@@ -537,7 +555,21 @@ function PlasmicProjectPopOver__RenderFunc(props) {
                               throw e;
                             }
                           })()
-                        : "R6MeLqRQzYw"
+                        : hasVariant($state, "open", "open")
+                          ? (() => {
+                              try {
+                                return $q.query.data[0].data.trailer;
+                              } catch (e) {
+                                if (
+                                  e instanceof TypeError ||
+                                  e?.plasmicType === "PlasmicUndefinedDataError"
+                                ) {
+                                  return undefined;
+                                }
+                                throw e;
+                              }
+                            })()
+                          : "R6MeLqRQzYw"
                     }
                   />
                 ) : null}
