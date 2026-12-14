@@ -727,9 +727,11 @@ function PlasmicProjectPopOver__RenderFunc(props) {
               adaptiveHeight: hasVariant(globalVariants, "screen", "mobileOnly")
                 ? true
                 : undefined,
+              arrows: false,
               autoplay: hasVariant(globalVariants, "screen", "mobileOnly")
                 ? true
-                : undefined,
+                : true,
+              autoplaySpeed: 1000,
               beforeChange: async (...eventArgs) => {
                 generateStateOnChangePropForCodeComponents(
                   $state,
@@ -739,6 +741,8 @@ function PlasmicProjectPopOver__RenderFunc(props) {
                 ).apply(null, eventArgs);
               },
               className: classNames("__wab_instance", sty.sliderCarousel2),
+              draggable: false,
+              fade: false,
               initialSlide: generateStateValueProp($state, [
                 "sliderCarousel2",
                 "currentSlide"
@@ -746,13 +750,17 @@ function PlasmicProjectPopOver__RenderFunc(props) {
               lazyLoad: hasVariant(globalVariants, "screen", "mobileOnly")
                 ? "progressive"
                 : undefined,
+              pauseOnHover: false,
               ref: ref => {
                 $refs["sliderCarousel2"] = ref;
               },
               sliderScopeClassName: sty["sliderCarousel2__slider"],
               slidesToScroll: hasVariant(globalVariants, "screen", "mobileOnly")
                 ? 1
-                : undefined,
+                : 1,
+              slidesToShow: 1,
+              swipe: false,
+              touchMove: false,
               variableWidth: hasVariant(globalVariants, "screen", "mobileOnly")
                 ? true
                 : true,
