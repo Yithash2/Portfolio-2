@@ -1048,7 +1048,7 @@ function PlasmicProjectPopOver__RenderFunc(props) {
                     hasVariant(globalVariants, "screen", "mobileOnly")
                       ? true
                       : hasVariant($state, "open", "open")
-                        ? true
+                        ? false
                         : undefined,
                   vertical:
                     hasVariant($state, "open", "open") &&
@@ -1105,21 +1105,20 @@ function PlasmicProjectPopOver__RenderFunc(props) {
                               "open"
                             )
                           })}
-                          displayHeight={"400px"}
+                          displayHeight={
+                            hasVariant($state, "open", "open")
+                              ? "22em"
+                              : "400px"
+                          }
                           displayMaxHeight={"none"}
                           displayMaxWidth={"none"}
                           displayMinHeight={"0"}
                           displayMinWidth={"0"}
                           displayWidth={
-                            hasVariant($state, "open", "open") ? "100%" : "auto"
+                            hasVariant($state, "open", "open") ? "auto" : "auto"
                           }
                           height={""}
                           key={currentIndex}
-                          loading={
-                            hasVariant($state, "open", "open")
-                              ? "eager"
-                              : undefined
-                          }
                           src={(() => {
                             try {
                               return currentItem.projectImg.url;

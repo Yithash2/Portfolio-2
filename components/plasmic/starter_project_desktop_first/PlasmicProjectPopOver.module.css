@@ -750,9 +750,8 @@
   align-items: stretch;
 }
 .sliderCarouselopen:global(.__wab_instance) {
-  display: flex;
-  flex-direction: row;
-  row-gap: 0px;
+  width: 100%;
+  min-width: 0;
 }
 @media (min-width: 0px) and (max-width: 768px) {
   .sliderCarouselopen:global(.__wab_instance) {
@@ -770,6 +769,8 @@
   object-fit: cover;
 }
 .imgopen___2VzKXznOk {
-  width: 100%;
-  min-width: 0;
+  width: auto;
+  height: 22em;
+  flex-grow: 0;
+  flex-shrink: 0;
 }
