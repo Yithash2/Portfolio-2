@@ -1115,6 +1115,11 @@ function PlasmicProjectPopOver__RenderFunc(props) {
                           }
                           height={""}
                           key={currentIndex}
+                          loading={
+                            hasVariant($state, "open", "open")
+                              ? "eager"
+                              : undefined
+                          }
                           src={(() => {
                             try {
                               return currentItem.projectImg.url;
