@@ -295,15 +295,8 @@ function PlasmicContact__RenderFunc(props) {
                 >
                   {"CV"}
                 </PlasmicLink__>
-                <PlasmicLink__
-                  className={classNames(
-                    "all",
-                    "a",
-                    "a__vjKrf",
-                    sty.link__muOog
-                  )}
-                  component={Link}
-                  legacyBehavior={false}
+                <BrandGithubFilledIcon
+                  className={classNames("all", sty.svg__qj1Xa)}
                   onClick={async event => {
                     const $steps = {};
                     $steps["goToHttpsGithubComYithash2"] = true
@@ -336,13 +329,8 @@ function PlasmicContact__RenderFunc(props) {
                         await $steps["goToHttpsGithubComYithash2"];
                     }
                   }}
-                  platform={"nextjs"}
-                >
-                  <BrandGithubFilledIcon
-                    className={classNames("all", sty.svg__qj1Xa)}
-                    role={"img"}
-                  />
-                </PlasmicLink__>
+                  role={"img"}
+                />
               </React.Fragment>
             }
             openButton={

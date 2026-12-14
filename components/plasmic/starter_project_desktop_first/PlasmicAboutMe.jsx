@@ -21,8 +21,6 @@ import {
   hasVariant
 } from "@plasmicapp/react-web";
 import { useDataEnv } from "@plasmicapp/react-web/lib/host";
-import { usePlasmicDataSourceContext } from "@plasmicapp/data-sources-context";
-import { usePlasmicInvalidate } from "@plasmicapp/react-web/lib/data-sources";
 import { usePlasmicQueries } from "@plasmicapp/react-web/lib/data-sources";
 import { NavigationBar } from "@plasmicpkgs/plasmic-nav";
 import { _useGlobalVariants } from "./plasmic"; // plasmic-import: vjKrf5VTGyf85cjoyQhAdK/projectModule
@@ -152,8 +150,6 @@ function PlasmicAboutMe__RenderFunc(props) {
   const $refs = refsRef.current;
   const $q = usePlasmicQueries(serverQueryTree, { $ctx, $props, $state: null });
   const globalVariants = _useGlobalVariants();
-  const dataSourcesCtx = usePlasmicDataSourceContext();
-  const plasmicInvalidate = usePlasmicInvalidate();
   const pageMetadata = generateDynamicMetadata(
     wrapQueriesWithLoadingProxy($q),
     $ctx
@@ -312,10 +308,10 @@ function PlasmicAboutMe__RenderFunc(props) {
               >
                 {"CV"}
               </PlasmicLink__>
-              <PlasmicLink__
-                className={classNames("all", "a", "a__vjKrf", sty.link__rpxXl)}
-                component={Link}
-                legacyBehavior={false}
+              <BrandGithubFilledIcon
+                data-plasmic-name={"svg"}
+                data-plasmic-override={overrides.svg}
+                className={classNames("all", sty.svg)}
                 onClick={async event => {
                   const $steps = {};
                   $steps["goToHttpsGithubComYithash2"] = true
@@ -347,38 +343,8 @@ function PlasmicAboutMe__RenderFunc(props) {
                       await $steps["goToHttpsGithubComYithash2"];
                   }
                 }}
-                platform={"nextjs"}
-              >
-                <BrandGithubFilledIcon
-                  data-plasmic-name={"svg"}
-                  data-plasmic-override={overrides.svg}
-                  className={classNames("all", sty.svg)}
-                  onLoad={async event => {
-                    const $steps = {};
-                    $steps["refreshData"] = true
-                      ? (() => {
-                          const actionArgs = {
-                            queryInvalidation: ["plasmic_refresh_all"]
-                          };
-                          return (async ({ queryInvalidation }) => {
-                            if (!queryInvalidation) {
-                              return;
-                            }
-                            await plasmicInvalidate(queryInvalidation);
-                          })?.apply(null, [actionArgs]);
-                        })()
-                      : undefined;
-                    if (
-                      $steps["refreshData"] != null &&
-                      typeof $steps["refreshData"] === "object" &&
-                      typeof $steps["refreshData"].then === "function"
-                    ) {
-                      $steps["refreshData"] = await $steps["refreshData"];
-                    }
-                  }}
-                  role={"img"}
-                />
-              </PlasmicLink__>
+                role={"img"}
+              />
             </React.Fragment>
           }
           openButton={
