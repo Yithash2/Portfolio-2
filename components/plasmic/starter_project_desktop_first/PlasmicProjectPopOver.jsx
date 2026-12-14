@@ -942,48 +942,52 @@ function PlasmicProjectPopOver__RenderFunc(props) {
                     const currentItem = __plasmic_item_0;
                     const currentIndex = __plasmic_idx_0;
                     return (
-                      <PlasmicLink__
-                        className={classNames(
-                          "all",
-                          "a",
-                          "a__vjKrf",
-                          "__wab_text",
-                          sty.link___5Fhfc
-                        )}
-                        component={Link}
-                        href={(() => {
-                          try {
-                            return currentItem.link.link;
-                          } catch (e) {
-                            if (
-                              e instanceof TypeError ||
-                              e?.plasmicType === "PlasmicUndefinedDataError"
-                            ) {
-                              return `/projects-page`;
-                            }
-                            throw e;
-                          }
-                        })()}
+                      <div
+                        className={classNames("all", sty.freeBox___0IPyA)}
                         key={currentIndex}
-                        legacyBehavior={false}
-                        platform={"nextjs"}
                       >
-                        <React.Fragment>
-                          {(() => {
+                        <PlasmicLink__
+                          className={classNames(
+                            "all",
+                            "a",
+                            "a__vjKrf",
+                            "__wab_text",
+                            sty.link___5Fhfc
+                          )}
+                          component={Link}
+                          href={(() => {
                             try {
-                              return currentItem.link.Name;
+                              return currentItem.link.link;
                             } catch (e) {
                               if (
                                 e instanceof TypeError ||
                                 e?.plasmicType === "PlasmicUndefinedDataError"
                               ) {
-                                return "link";
+                                return `/projects-page`;
                               }
                               throw e;
                             }
                           })()}
-                        </React.Fragment>
-                      </PlasmicLink__>
+                          legacyBehavior={false}
+                          platform={"nextjs"}
+                        >
+                          <React.Fragment>
+                            {(() => {
+                              try {
+                                return currentItem.link.Name;
+                              } catch (e) {
+                                if (
+                                  e instanceof TypeError ||
+                                  e?.plasmicType === "PlasmicUndefinedDataError"
+                                ) {
+                                  return "link";
+                                }
+                                throw e;
+                              }
+                            })()}
+                          </React.Fragment>
+                        </PlasmicLink__>
+                      </div>
                     );
                   })}
                 </div>

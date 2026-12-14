@@ -752,6 +752,17 @@
     display: none;
   }
 }
+.freeBox___0IPyA {
+  display: flex;
+  flex-direction: row;
+  position: relative;
+  align-items: stretch;
+  justify-content: flex-start;
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  padding: 8px;
+}
 .link___5Fhfc {
   color: var(--token-pJhZwm0C6ZCV);
   background: var(--token-XMZn8MBJ-BDb);
