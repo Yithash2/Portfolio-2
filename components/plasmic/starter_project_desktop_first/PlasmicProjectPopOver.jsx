@@ -843,9 +843,11 @@ function PlasmicProjectPopOver__RenderFunc(props) {
                           displayMinHeight={"0"}
                           displayMinWidth={"0"}
                           displayWidth={"auto"}
+                          format={"avif"}
                           height={"400"}
                           key={currentIndex}
-                          loading={"lazy"}
+                          loading={"eager"}
+                          quality={50}
                           src={(() => {
                             try {
                               return currentItem.projectImg.url;
