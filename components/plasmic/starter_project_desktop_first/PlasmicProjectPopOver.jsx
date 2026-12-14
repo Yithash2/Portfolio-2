@@ -926,80 +926,42 @@ function PlasmicProjectPopOver__RenderFunc(props) {
                         "all",
                         "a",
                         "a__vjKrf",
-                        sty.link___74Ynv,
-                        {
-                          [sty.linkopen___74YnvxznOk]: hasVariant(
-                            $state,
-                            "open",
-                            "open"
-                          )
-                        }
+                        "__wab_text",
+                        sty.link___5Fhfc
                       )}
                       component={Link}
-                      href={currentItem.link.link}
+                      href={(() => {
+                        try {
+                          return currentItem.link.link;
+                        } catch (e) {
+                          if (
+                            e instanceof TypeError ||
+                            e?.plasmicType === "PlasmicUndefinedDataError"
+                          ) {
+                            return "https://www.plasmic.app/";
+                          }
+                          throw e;
+                        }
+                      })()}
                       key={currentIndex}
                       legacyBehavior={false}
                       platform={"nextjs"}
                     >
-                      <div
-                        className={classNames(
-                          "all",
-                          "__wab_text",
-                          sty.text__ad0AM,
-                          {
-                            [sty.textopen__ad0AMxznOk]: hasVariant(
-                              $state,
-                              "open",
-                              "open"
-                            )
+                      <React.Fragment>
+                        {(() => {
+                          try {
+                            return currentItem.link.Name;
+                          } catch (e) {
+                            if (
+                              e instanceof TypeError ||
+                              e?.plasmicType === "PlasmicUndefinedDataError"
+                            ) {
+                              return "Some link text";
+                            }
+                            throw e;
                           }
-                        )}
-                      >
-                        {hasVariant($state, "open", "open") ? (
-                          <React.Fragment>
-                            {currentItem.link.Name}
-                          </React.Fragment>
-                        ) : (
-                          "Enter some text"
-                        )}
-                      </div>
-                      <PlasmicImg__
-                        alt={""}
-                        className={classNames(sty.img__rU2X4, {
-                          [sty.imgopen__rU2X4XznOk]: hasVariant(
-                            $state,
-                            "open",
-                            "open"
-                          )
-                        })}
-                        displayHeight={"auto"}
-                        displayMaxHeight={"none"}
-                        displayMaxWidth={
-                          hasVariant($state, "open", "open") ? "50%" : "100%"
-                        }
-                        displayMinHeight={"0"}
-                        displayMinWidth={"0"}
-                        displayWidth={"auto"}
-                        loading={"lazy"}
-                        src={
-                          hasVariant($state, "open", "open")
-                            ? (() => {
-                                try {
-                                  return currentItem.link.Icon.url;
-                                } catch (e) {
-                                  if (
-                                    e instanceof TypeError ||
-                                    e?.plasmicType ===
-                                      "PlasmicUndefinedDataError"
-                                  ) {
-                                    return undefined;
-                                  }
-                                  throw e;
-                                }
-                              })()
-                            : undefined
-                        }
-                      />
+                        })()}
+                      </React.Fragment>
                     </PlasmicLink__>
                   );
                 })}
