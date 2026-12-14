@@ -1002,8 +1002,8 @@ function PlasmicProjectPopOver__RenderFunc(props) {
                     hasVariant(globalVariants, "screen", "mobileOnly")
                       ? false
                       : hasVariant($state, "open", "open")
-                        ? true
-                        : true,
+                        ? false
+                        : false,
                   arrows: true,
                   autoplay: true,
                   beforeChange: async (...eventArgs) => {
@@ -1014,7 +1014,7 @@ function PlasmicProjectPopOver__RenderFunc(props) {
                       SliderWrapper_Helpers
                     ).apply(null, eventArgs);
                   },
-                  centerMode: true,
+                  centerMode: hasVariant($state, "open", "open") ? false : true,
                   centerPadding: hasVariant($state, "open", "open")
                     ? "5em"
                     : undefined,
@@ -1048,7 +1048,7 @@ function PlasmicProjectPopOver__RenderFunc(props) {
                     hasVariant(globalVariants, "screen", "mobileOnly")
                       ? true
                       : hasVariant($state, "open", "open")
-                        ? false
+                        ? true
                         : undefined,
                   vertical:
                     hasVariant($state, "open", "open") &&

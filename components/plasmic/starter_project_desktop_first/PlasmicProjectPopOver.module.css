@@ -740,7 +740,7 @@
   padding: 6px;
 }
 .sliderCarousel:global(.__wab_instance) {
-  width: 100%;
+  width: auto;
   max-width: 100%;
   object-fit: cover;
   align-self: center;
@@ -748,7 +748,11 @@
   flex-direction: column;
   justify-content: center;
   align-items: stretch;
-  min-width: 0;
+}
+.sliderCarouselopen:global(.__wab_instance) {
+  display: flex;
+  flex-direction: row;
+  row-gap: 0px;
 }
 @media (min-width: 0px) and (max-width: 768px) {
   .sliderCarouselopen:global(.__wab_instance) {
