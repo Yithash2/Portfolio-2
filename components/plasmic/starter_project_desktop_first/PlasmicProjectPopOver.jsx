@@ -444,7 +444,7 @@ function PlasmicProjectPopOver__RenderFunc(props) {
                           })()
                         : (() => {
                             try {
-                              return $q.query.data[0].data.trailer;
+                              return $q.query.data[0].data.trailer || "";
                             } catch (e) {
                               if (
                                 e instanceof TypeError ||
