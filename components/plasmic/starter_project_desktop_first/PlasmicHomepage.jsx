@@ -343,7 +343,7 @@ function PlasmicHomepage__RenderFunc(props) {
                       e instanceof TypeError ||
                       e?.plasmicType === "PlasmicUndefinedDataError"
                     ) {
-                      return "";
+                      return `/`;
                     }
                     throw e;
                   }
@@ -353,10 +353,8 @@ function PlasmicHomepage__RenderFunc(props) {
               >
                 {"CV"}
               </PlasmicLink__>
-              <PlasmicLink__
-                className={classNames("all", "a", "a__vjKrf", sty.link__nq1Dc)}
-                component={Link}
-                legacyBehavior={false}
+              <BrandGithubFilledIcon
+                className={classNames("all", sty.svg__aVubT)}
                 onClick={async event => {
                   const $steps = {};
                   $steps["goToHttpsGithubComYithash2"] = true
@@ -388,13 +386,8 @@ function PlasmicHomepage__RenderFunc(props) {
                       await $steps["goToHttpsGithubComYithash2"];
                   }
                 }}
-                platform={"nextjs"}
-              >
-                <BrandGithubFilledIcon
-                  className={classNames("all", sty.svg__aVubT)}
-                  role={"img"}
-                />
-              </PlasmicLink__>
+                role={"img"}
+              />
             </React.Fragment>
           }
           openButton={
