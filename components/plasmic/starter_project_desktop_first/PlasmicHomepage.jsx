@@ -245,30 +245,22 @@ function PlasmicHomepage__RenderFunc(props) {
           data-plasmic-name={"navigationBar"}
           data-plasmic-override={overrides.navigationBar}
           brand={
-            <PlasmicLink__
-              className={classNames("all", "a", "a__vjKrf", sty.link__dJHvF)}
-              component={Link}
-              href={`/`}
-              legacyBehavior={false}
-              platform={"nextjs"}
-            >
-              <PlasmicImg__
-                alt={""}
-                className={classNames(sty.img__dg3XZ)}
-                displayHeight={"100px"}
-                displayMaxHeight={"none"}
-                displayMaxWidth={"none"}
-                displayMinHeight={"0"}
-                displayMinWidth={"0"}
-                displayWidth={"auto"}
-                src={{
-                  src: "/plasmic/starter_project_desktop_first/images/pdPtransPng.png",
-                  fullWidth: 1024,
-                  fullHeight: 1024,
-                  aspectRatio: undefined
-                }}
-              />
-            </PlasmicLink__>
+            <PlasmicImg__
+              alt={""}
+              className={classNames(sty.img__dg3XZ)}
+              displayHeight={"100px"}
+              displayMaxHeight={"none"}
+              displayMaxWidth={"none"}
+              displayMinHeight={"0"}
+              displayMinWidth={"0"}
+              displayWidth={"auto"}
+              src={{
+                src: "/plasmic/starter_project_desktop_first/images/pdPtransPng.png",
+                fullWidth: 1024,
+                fullHeight: 1024,
+                aspectRatio: undefined
+              }}
+            />
           }
           className={classNames("__wab_instance", sty.navigationBar)}
           closeButton={

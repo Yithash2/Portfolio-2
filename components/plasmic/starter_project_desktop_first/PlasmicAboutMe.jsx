@@ -706,21 +706,24 @@ function PlasmicAboutMe__RenderFunc(props) {
                         sty.h1__kLqPw
                       )}
                     >
-                      <React.Fragment>
-                        {(() => {
-                          try {
-                            return currentItem.data.name;
-                          } catch (e) {
-                            if (
-                              e instanceof TypeError ||
-                              e?.plasmicType === "PlasmicUndefinedDataError"
-                            ) {
-                              return "You won't believe what happens next.";
+                      <div
+                        className={"__wab_expr_html_text"}
+                        dangerouslySetInnerHTML={{
+                          __html: (() => {
+                            try {
+                              return currentItem.data.name;
+                            } catch (e) {
+                              if (
+                                e instanceof TypeError ||
+                                e?.plasmicType === "PlasmicUndefinedDataError"
+                              ) {
+                                return "    ";
+                              }
+                              throw e;
                             }
-                            throw e;
-                          }
-                        })()}
-                      </React.Fragment>
+                          })()
+                        }}
+                      />
                     </h1>
                   </div>
                 );

@@ -783,21 +783,24 @@ function PlasmicProjects__RenderFunc(props) {
                     sty.h1___1TDyn
                   )}
                 >
-                  <React.Fragment>
-                    {(() => {
-                      try {
-                        return currentItem.data.categoryName;
-                      } catch (e) {
-                        if (
-                          e instanceof TypeError ||
-                          e?.plasmicType === "PlasmicUndefinedDataError"
-                        ) {
-                          return "You won't believe what happens next.";
+                  <div
+                    className={"__wab_expr_html_text"}
+                    dangerouslySetInnerHTML={{
+                      __html: (() => {
+                        try {
+                          return currentItem.data.categoryName;
+                        } catch (e) {
+                          if (
+                            e instanceof TypeError ||
+                            e?.plasmicType === "PlasmicUndefinedDataError"
+                          ) {
+                            return "    ";
+                          }
+                          throw e;
                         }
-                        throw e;
-                      }
-                    })()}
-                  </React.Fragment>
+                      })()
+                    }}
+                  />
                 </h1>
                 {(() => {
                   const child$Props = {
@@ -1045,7 +1048,12 @@ function PlasmicProjects__RenderFunc(props) {
                           e instanceof TypeError ||
                           e?.plasmicType === "PlasmicUndefinedDataError"
                         ) {
-                          return undefined;
+                          return {
+                            src: "/plasmic/starter_project_desktop_first/images/animasLightPng.png",
+                            fullWidth: 315,
+                            fullHeight: 250,
+                            aspectRatio: undefined
+                          };
                         }
                         throw e;
                       }
