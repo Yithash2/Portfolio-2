@@ -396,15 +396,8 @@ function PlasmicContact__RenderFunc(props) {
                       {"@Yithash2"}
                     </PlasmicLink__>
                   </div>
-                  <PlasmicLink__
-                    className={classNames(
-                      "all",
-                      "a",
-                      "a__vjKrf",
-                      sty.link__oCx9A
-                    )}
-                    component={Link}
-                    legacyBehavior={false}
+                  <BrandGithubIcon
+                    className={classNames("all", sty.svg__taEik)}
                     onClick={async event => {
                       const $steps = {};
                       $steps["goToHttpsGithubComYithash2"] = true
@@ -437,13 +430,8 @@ function PlasmicContact__RenderFunc(props) {
                           await $steps["goToHttpsGithubComYithash2"];
                       }
                     }}
-                    platform={"nextjs"}
-                  >
-                    <BrandGithubIcon
-                      className={classNames("all", sty.svg__taEik)}
-                      role={"img"}
-                    />
-                  </PlasmicLink__>
+                    role={"img"}
+                  />
                 </div>
                 <div className={classNames("all", sty.freeBox__eoDo4)}>
                   <div className={classNames("all", sty.freeBox__ubDfe)}>
@@ -474,15 +462,8 @@ function PlasmicContact__RenderFunc(props) {
                       {"yithash.itch.io"}
                     </PlasmicLink__>
                   </div>
-                  <PlasmicLink__
-                    className={classNames(
-                      "all",
-                      "a",
-                      "a__vjKrf",
-                      sty.link__ydkg3
-                    )}
-                    component={Link}
-                    legacyBehavior={false}
+                  <BrandItchIcon
+                    className={classNames("all", sty.svg__iyYln)}
                     onClick={async event => {
                       const $steps = {};
                       $steps["goToHttpsYithashItchIo"] = true
@@ -514,13 +495,8 @@ function PlasmicContact__RenderFunc(props) {
                           await $steps["goToHttpsYithashItchIo"];
                       }
                     }}
-                    platform={"nextjs"}
-                  >
-                    <BrandItchIcon
-                      className={classNames("all", sty.svg__iyYln)}
-                      role={"img"}
-                    />
-                  </PlasmicLink__>
+                    role={"img"}
+                  />
                 </div>
               </div>
             </div>
@@ -595,10 +571,8 @@ function PlasmicContact__RenderFunc(props) {
                     {"nathanfleurance.2@gmail.com"}
                   </PlasmicLink__>
                 </div>
-                <PlasmicLink__
-                  className={classNames("all", "a", "a__vjKrf", sty.link__u4Uy)}
-                  component={Link}
-                  legacyBehavior={false}
+                <MailIcon
+                  className={classNames("all", sty.svg__laFwg)}
                   onClick={async event => {
                     const $steps = {};
                     $steps["goToMailtoNathanfleurance2GmailCom"] = true
@@ -631,13 +605,8 @@ function PlasmicContact__RenderFunc(props) {
                         await $steps["goToMailtoNathanfleurance2GmailCom"];
                     }
                   }}
-                  platform={"nextjs"}
-                >
-                  <MailIcon
-                    className={classNames("all", sty.svg__laFwg)}
-                    role={"img"}
-                  />
-                </PlasmicLink__>
+                  role={"img"}
+                />
               </div>
               <div className={classNames("all", sty.freeBox__avosd)}>
                 <div className={classNames("all", sty.freeBox__nnIwd)}>
@@ -668,15 +637,8 @@ function PlasmicContact__RenderFunc(props) {
                     {"@nathan-fleurance/"}
                   </PlasmicLink__>
                 </div>
-                <PlasmicLink__
-                  className={classNames(
-                    "all",
-                    "a",
-                    "a__vjKrf",
-                    sty.link__ofqw6
-                  )}
-                  component={Link}
-                  legacyBehavior={false}
+                <BrandLinkedinIcon
+                  className={classNames("all", sty.svg___0RZjp)}
                   onClick={async event => {
                     const $steps = {};
                     $steps["goToHttpsLinkedinComInNathanFleurance"] = true
@@ -710,13 +672,8 @@ function PlasmicContact__RenderFunc(props) {
                         await $steps["goToHttpsLinkedinComInNathanFleurance"];
                     }
                   }}
-                  platform={"nextjs"}
-                >
-                  <BrandLinkedinIcon
-                    className={classNames("all", sty.svg___0RZjp)}
-                    role={"img"}
-                  />
-                </PlasmicLink__>
+                  role={"img"}
+                />
               </div>
             </div>
           </div>
@@ -767,15 +724,8 @@ function PlasmicContact__RenderFunc(props) {
                       {"@Yithash_TheDev"}
                     </PlasmicLink__>
                   </div>
-                  <PlasmicLink__
-                    className={classNames(
-                      "all",
-                      "a",
-                      "a__vjKrf",
-                      sty.link__zDzq
-                    )}
-                    component={Link}
-                    legacyBehavior={false}
+                  <BrandYoutubeIcon
+                    className={classNames("all", sty.svg___2D5Gd)}
                     onClick={async event => {
                       const $steps = {};
                       $steps["goToHttpsWwwYoutubeComYithashTheDev"] = true
@@ -809,13 +759,8 @@ function PlasmicContact__RenderFunc(props) {
                           await $steps["goToHttpsWwwYoutubeComYithashTheDev"];
                       }
                     }}
-                    platform={"nextjs"}
-                  >
-                    <BrandYoutubeIcon
-                      className={classNames("all", sty.svg___2D5Gd)}
-                      role={"img"}
-                    />
-                  </PlasmicLink__>
+                    role={"img"}
+                  />
                 </div>
                 <div className={classNames("all", sty.freeBox__wOiR2)}>
                   <div className={classNames("all", sty.freeBox__gyrMv)}>
@@ -846,15 +791,8 @@ function PlasmicContact__RenderFunc(props) {
                       {"@yithash_"}
                     </PlasmicLink__>
                   </div>
-                  <PlasmicLink__
-                    className={classNames(
-                      "all",
-                      "a",
-                      "a__vjKrf",
-                      sty.link__lypBh
-                    )}
-                    component={Link}
-                    legacyBehavior={false}
+                  <BrandInstagramIcon
+                    className={classNames("all", sty.svg__f3Qam)}
                     onClick={async event => {
                       const $steps = {};
                       $steps["goToHttpsWwwInstagramComYithash"] = true
@@ -887,13 +825,8 @@ function PlasmicContact__RenderFunc(props) {
                           await $steps["goToHttpsWwwInstagramComYithash"];
                       }
                     }}
-                    platform={"nextjs"}
-                  >
-                    <BrandInstagramIcon
-                      className={classNames("all", sty.svg__f3Qam)}
-                      role={"img"}
-                    />
-                  </PlasmicLink__>
+                    role={"img"}
+                  />
                 </div>
               </div>
             </div>
