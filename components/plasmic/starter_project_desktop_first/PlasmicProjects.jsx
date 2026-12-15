@@ -176,7 +176,7 @@ export const serverQueryTree = {
       path: "projectPopOver.open",
       type: "private",
       variableType: "boolean",
-      initFunc: ({ $props, $state, $queries, $q, $ctx }) => true
+      initFunc: ({ $props, $state, $queries, $q, $ctx }) => false
     }
   ],
 
@@ -237,7 +237,7 @@ function PlasmicProjects__RenderFunc(props) {
         path: "projectPopOver.open",
         type: "private",
         variableType: "boolean",
-        initFunc: ({ $props, $state, $queries, $q, $ctx }) => true
+        initFunc: ({ $props, $state, $queries, $q, $ctx }) => false
       }
     ],
 
