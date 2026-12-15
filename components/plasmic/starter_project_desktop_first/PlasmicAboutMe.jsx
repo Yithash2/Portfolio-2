@@ -27,6 +27,7 @@ import { _useGlobalVariants } from "./plasmic"; // plasmic-import: vjKrf5VTGyf85
 import { _useStyleTokens } from "./PlasmicStyleTokensProvider"; // plasmic-import: vjKrf5VTGyf85cjoyQhAdK/styleTokensProvider
 import "@plasmicapp/react-web/lib/plasmic.css";
 import sty from "./PlasmicAboutMe.module.css"; // plasmic-import: bmDvtmePf_38/css
+import PdPtransSvgIcon from "./icons/PlasmicIcon__PdPtransSvg"; // plasmic-import: mSCznaX6RnB_/icon
 import BrandGithubFilledIcon from "../library_tabler_3_2_icons/icons/PlasmicIcon__BrandGithubFilled"; // plasmic-import: bKFzb-NyWBDz/icon
 import { fetchContent as __fn_plasmicCms__fetchContent } from "@plasmicpkgs/cms";
 
@@ -199,21 +200,36 @@ function PlasmicAboutMe__RenderFunc(props) {
               legacyBehavior={false}
               platform={"nextjs"}
             >
-              <PlasmicImg__
-                alt={""}
-                className={classNames(sty.img__lLmJf)}
-                displayHeight={"100px"}
-                displayMaxHeight={"none"}
-                displayMaxWidth={"none"}
-                displayMinHeight={"0"}
-                displayMinWidth={"0"}
-                displayWidth={"auto"}
-                src={{
-                  src: "/plasmic/starter_project_desktop_first/images/pdPtransPng.png",
-                  fullWidth: 1024,
-                  fullHeight: 1024,
-                  aspectRatio: undefined
+              <PdPtransSvgIcon
+                className={classNames("all", sty.svg__lvNm)}
+                onClick={async event => {
+                  const $steps = {};
+                  $steps["goToHomepage"] = true
+                    ? (() => {
+                        const actionArgs = { destination: `/` };
+                        return (({ destination }) => {
+                          if (
+                            typeof destination === "string" &&
+                            destination.startsWith("#")
+                          ) {
+                            document
+                              .getElementById(destination.substr(1))
+                              .scrollIntoView({ behavior: "smooth" });
+                          } else {
+                            __nextRouter?.push(destination);
+                          }
+                        })?.apply(null, [actionArgs]);
+                      })()
+                    : undefined;
+                  if (
+                    $steps["goToHomepage"] != null &&
+                    typeof $steps["goToHomepage"] === "object" &&
+                    typeof $steps["goToHomepage"].then === "function"
+                  ) {
+                    $steps["goToHomepage"] = await $steps["goToHomepage"];
+                  }
                 }}
+                role={"img"}
               />
             </PlasmicLink__>
           }
@@ -309,9 +325,7 @@ function PlasmicAboutMe__RenderFunc(props) {
                 {"CV"}
               </PlasmicLink__>
               <BrandGithubFilledIcon
-                data-plasmic-name={"svg"}
-                data-plasmic-override={overrides.svg}
-                className={classNames("all", sty.svg)}
+                className={classNames("all", sty.svg__sw0Wt)}
                 onClick={async event => {
                   const $steps = {};
                   $steps["goToHttpsGithubComYithash2"] = true
@@ -449,22 +463,9 @@ function PlasmicAboutMe__RenderFunc(props) {
                   </div>
                 </div>
                 <div className={classNames("all", sty.freeBox__gbxX)}>
-                  <PlasmicImg__
-                    alt={""}
-                    className={classNames(sty.img__ndOdn)}
-                    displayHeight={"auto"}
-                    displayMaxHeight={"none"}
-                    displayMaxWidth={"60%"}
-                    displayMinHeight={"0"}
-                    displayMinWidth={"0"}
-                    displayWidth={"auto"}
-                    loading={"lazy"}
-                    src={{
-                      src: "/plasmic/starter_project_desktop_first/images/image10.png",
-                      fullWidth: 299,
-                      fullHeight: 604,
-                      aspectRatio: undefined
-                    }}
+                  <PdPtransSvgIcon
+                    className={classNames("all", sty.svg__vgk)}
+                    role={"img"}
                   />
                 </div>
                 <div className={classNames("all", sty.freeBox__ydiHw)}>
@@ -707,15 +708,13 @@ const PlasmicDescendants = {
     "root",
     "navigationBar",
     "cv",
-    "svg",
     "aboutMeSection",
     "aboutMeSection2",
     "mesCompetences"
   ],
 
-  navigationBar: ["navigationBar", "cv", "svg"],
+  navigationBar: ["navigationBar", "cv"],
   cv: ["cv"],
-  svg: ["svg"],
   aboutMeSection: ["aboutMeSection"],
   aboutMeSection2: ["aboutMeSection2", "mesCompetences"],
   mesCompetences: ["mesCompetences"]
@@ -755,7 +754,6 @@ export const PlasmicAboutMe = Object.assign(
     // Helper components rendering sub-elements
     navigationBar: makeNodeComponent("navigationBar"),
     cv: makeNodeComponent("cv"),
-    svg: makeNodeComponent("svg"),
     aboutMeSection: makeNodeComponent("aboutMeSection"),
     aboutMeSection2: makeNodeComponent("aboutMeSection2"),
     mesCompetences: makeNodeComponent("mesCompetences"),

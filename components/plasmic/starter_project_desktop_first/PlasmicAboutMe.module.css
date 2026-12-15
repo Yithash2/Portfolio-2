@@ -64,13 +64,14 @@
   min-width: 0;
   padding: 0px;
 }
-.img__lLmJf {
+.svg__lvNm {
   animation: none;
   object-fit: cover;
+  max-width: 100%;
+  width: 100px;
   height: 100px;
-}
-.img__lLmJf > picture > img {
-  object-fit: cover;
+  color: var(--token-qHSbZpIwW50i);
+  flex-shrink: 0;
 }
 .img__suXt0 {
   animation: none;
@@ -138,7 +139,7 @@
   border-radius: 7px;
   padding: 8px;
 }
-.svg {
+.svg__sw0Wt {
   animation: none;
   object-fit: cover;
   max-width: 100%;
@@ -344,13 +345,13 @@
     display: none;
   }
 }
-.img__ndOdn {
-  animation: none;
+.svg__vgk {
   object-fit: cover;
-  max-width: 60%;
-}
-.img__ndOdn > picture > img {
-  object-fit: cover;
+  max-width: 100%;
+  width: 232px;
+  height: 268px;
+  color: #000000;
+  flex-shrink: 0;
 }
 .freeBox__ydiHw {
   animation: none;

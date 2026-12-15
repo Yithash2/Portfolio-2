@@ -27269,21 +27269,6 @@
           "moduleFilePath": "plasmic/starter_project_desktop_first/icons/PlasmicIcon__Icon4.jsx"
         },
         {
-          "id": "VdpyXgzr8Ts8",
-          "name": "VectorSvgIcon",
-          "moduleFilePath": "plasmic/starter_project_desktop_first/icons/PlasmicIcon__VectorSvg.jsx"
-        },
-        {
-          "id": "5RuaY6rGI9cm",
-          "name": "Vector1SvgIcon",
-          "moduleFilePath": "plasmic/starter_project_desktop_first/icons/PlasmicIcon__Vector1Svg.jsx"
-        },
-        {
-          "id": "lxA8NugA_201",
-          "name": "Vector2SvgIcon",
-          "moduleFilePath": "plasmic/starter_project_desktop_first/icons/PlasmicIcon__Vector2Svg.jsx"
-        },
-        {
           "id": "dhCSH6uJvS4Q",
           "name": "Contact4Svg2Icon",
           "moduleFilePath": "plasmic/starter_project_desktop_first/icons/PlasmicIcon__Contact4Svg2.jsx"
@@ -27292,49 +27277,49 @@
           "id": "1UuHEczVm_Gm",
           "name": "Vector3SvgIcon",
           "moduleFilePath": "plasmic/starter_project_desktop_first/icons/PlasmicIcon__Vector3Svg.jsx"
+        },
+        {
+          "id": "wWYKpgtqDZ4v",
+          "name": "Icon5Icon",
+          "moduleFilePath": "plasmic/starter_project_desktop_first/icons/PlasmicIcon__Icon5.jsx"
+        },
+        {
+          "id": "tVDREEJzWkC2",
+          "name": "AProposBtnIcon",
+          "moduleFilePath": "plasmic/starter_project_desktop_first/icons/PlasmicIcon__AProposBtn.jsx"
+        },
+        {
+          "id": "FEVqb8wnTa2P",
+          "name": "Icon6Icon",
+          "moduleFilePath": "plasmic/starter_project_desktop_first/icons/PlasmicIcon__Icon6.jsx"
+        },
+        {
+          "id": "ofA6IEjY2hwk",
+          "name": "Icon7Icon",
+          "moduleFilePath": "plasmic/starter_project_desktop_first/icons/PlasmicIcon__Icon7.jsx"
+        },
+        {
+          "id": "VXhyRtKtUULG",
+          "name": "APropos3Svg2Icon",
+          "moduleFilePath": "plasmic/starter_project_desktop_first/icons/PlasmicIcon__APropos3Svg2.jsx"
+        },
+        {
+          "id": "mSCznaX6RnB_",
+          "name": "PdPtransSvgIcon",
+          "moduleFilePath": "plasmic/starter_project_desktop_first/icons/PlasmicIcon__PdPtransSvg.jsx"
+        },
+        {
+          "id": "9C7vZlGIC4Ab",
+          "name": "BonhommeSvgIcon",
+          "moduleFilePath": "plasmic/starter_project_desktop_first/icons/PlasmicIcon__BonhommeSvg.jsx"
+        },
+        {
+          "id": "xIDoHtMupolX",
+          "name": "PersonageIcon",
+          "moduleFilePath": "plasmic/starter_project_desktop_first/icons/PlasmicIcon__Personage.jsx"
         }
       ],
       "images": [
-        {
-          "id": "aMiI2wk8_jk7",
-          "name": "image",
-          "filePath": "../public/plasmic/starter_project_desktop_first/images/image.svg"
-        },
-        {
-          "id": "swJJLPUJtW5b",
-          "name": "image 2",
-          "filePath": "../public/plasmic/starter_project_desktop_first/images/image2.svg"
-        },
-        {
-          "id": "cqaS7iVUlSIS",
-          "name": "image 3",
-          "filePath": "../public/plasmic/starter_project_desktop_first/images/image3.svg"
-        },
-        {
-          "id": "OQUrY-FHOTEX",
-          "name": "image 4",
-          "filePath": "../public/plasmic/starter_project_desktop_first/images/image4.svg"
-        },
-        {
-          "id": "2N6o3M8K1Woe",
-          "name": "image 5",
-          "filePath": "../public/plasmic/starter_project_desktop_first/images/image5.svg"
-        },
-        {
-          "id": "uD-YXtTRLqKf",
-          "name": "image 6",
-          "filePath": "../public/plasmic/starter_project_desktop_first/images/image6.svg"
-        },
-        {
-          "id": "9-IQrC7VnTLf",
-          "name": "image 7",
-          "filePath": "../public/plasmic/starter_project_desktop_first/images/image7.svg"
-        },
-        {
-          "id": "t4_Ptrc8YaV0",
-          "name": "image 8",
-          "filePath": "../public/plasmic/starter_project_desktop_first/images/image8.png"
-        },
         {
           "id": "pp6nGuyyYM5W",
           "name": "Anima's Light.png",
@@ -27346,24 +27331,9 @@
           "filePath": "../public/plasmic/starter_project_desktop_first/images/balCosmiquePng.png"
         },
         {
-          "id": "xa-nK2TWrvmu",
-          "name": "menu_background.png",
-          "filePath": "../public/plasmic/starter_project_desktop_first/images/menuBackgroundPng.png"
-        },
-        {
-          "id": "hmra5lvR3_a1",
-          "name": "image.png",
-          "filePath": "../public/plasmic/starter_project_desktop_first/images/imagePng.png"
-        },
-        {
           "id": "nc9nWINZ3J83",
           "name": "image 10",
           "filePath": "../public/plasmic/starter_project_desktop_first/images/image10.png"
-        },
-        {
-          "id": "oAS_Nc79bsEq",
-          "name": "image 11",
-          "filePath": "../public/plasmic/starter_project_desktop_first/images/image11.svg"
         },
         {
           "id": "OGnoM6rF0zv2",
@@ -27371,89 +27341,9 @@
           "filePath": "../public/plasmic/starter_project_desktop_first/images/pdPtransPng.png"
         },
         {
-          "id": "qu6CwQIYtAJ4",
-          "name": "image 12",
-          "filePath": "../public/plasmic/starter_project_desktop_first/images/image12.svg"
-        },
-        {
-          "id": "mEThQui9kI_c",
-          "name": "image 13",
-          "filePath": "../public/plasmic/starter_project_desktop_first/images/image13.png"
-        },
-        {
-          "id": "1U5lcMj-uICv",
-          "name": "image 14",
-          "filePath": "../public/plasmic/starter_project_desktop_first/images/image14.svg"
-        },
-        {
-          "id": "5S9C0kFX7504",
-          "name": "image 15",
-          "filePath": "../public/plasmic/starter_project_desktop_first/images/image15.ico"
-        },
-        {
-          "id": "ZkXbG5PjwqZ2",
-          "name": "image 16",
-          "filePath": "../public/plasmic/starter_project_desktop_first/images/image16.svg"
-        },
-        {
-          "id": "nR_QouscuOq_",
-          "name": "image 17",
-          "filePath": "../public/plasmic/starter_project_desktop_first/images/image17.svg"
-        },
-        {
-          "id": "zlO5M-NRK2HY",
-          "name": "image 18",
-          "filePath": "../public/plasmic/starter_project_desktop_first/images/image18.svg"
-        },
-        {
-          "id": "ewnhCHVq_7Ln",
-          "name": "image 19",
-          "filePath": "../public/plasmic/starter_project_desktop_first/images/image19.svg"
-        },
-        {
-          "id": "fbaqD6v5fdjW",
-          "name": "A propos (1).svg",
-          "filePath": "../public/plasmic/starter_project_desktop_first/images/aPropos1Svg.svg"
-        },
-        {
-          "id": "pKUFx6CAPDEg",
-          "name": "Mon travail (1).svg",
-          "filePath": "../public/plasmic/starter_project_desktop_first/images/monTravail1Svg.svg"
-        },
-        {
-          "id": "DzUCkUdR7Gzg",
-          "name": "Contact (2).svg",
-          "filePath": "../public/plasmic/starter_project_desktop_first/images/contact2Svg.svg"
-        },
-        {
-          "id": "UG8zPwbwCfA_",
-          "name": "A propos (2).svg",
-          "filePath": "../public/plasmic/starter_project_desktop_first/images/aPropos2Svg.svg"
-        },
-        {
-          "id": "6zqvcSKsLtXt",
-          "name": "Mon travail (2).svg",
-          "filePath": "../public/plasmic/starter_project_desktop_first/images/monTravail2Svg.svg"
-        },
-        {
-          "id": "i8kVY48g4p-u",
-          "name": "Contact (3).svg",
-          "filePath": "../public/plasmic/starter_project_desktop_first/images/contact3Svg.svg"
-        },
-        {
-          "id": "zLVG28Zbr_6n",
-          "name": "A propos (3).svg",
-          "filePath": "../public/plasmic/starter_project_desktop_first/images/aPropos3Svg.svg"
-        },
-        {
-          "id": "zLQqyq4cJJNj",
-          "name": "Mon travail (3).svg",
-          "filePath": "../public/plasmic/starter_project_desktop_first/images/monTravail3Svg.svg"
-        },
-        {
-          "id": "P_SzIb43sDV2",
-          "name": "Contact (4).svg",
-          "filePath": "../public/plasmic/starter_project_desktop_first/images/contact4Svg.svg"
+          "id": "mc90GnBiV0pW",
+          "name": "image",
+          "filePath": "../public/plasmic/starter_project_desktop_first/images/image.ico"
         }
       ],
       "indirect": false,

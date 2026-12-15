@@ -76,13 +76,14 @@
   min-width: 0;
   padding: 0px;
 }
-.img__zoMmB {
+.svg__s6V8U {
   animation: none;
   object-fit: cover;
+  max-width: 100%;
+  width: 100px;
   height: 100px;
-}
-.img__zoMmB > picture > img {
-  object-fit: cover;
+  color: var(--token-qHSbZpIwW50i);
+  flex-shrink: 0;
 }
 .img___1Axai {
   animation: none;
@@ -150,7 +151,7 @@
   border-radius: 7px;
   padding: 8px;
 }
-.svg {
+.svg__mjnfd {
   animation: none;
   object-fit: cover;
   max-width: 100%;

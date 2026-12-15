@@ -27,9 +27,14 @@ import { _useGlobalVariants } from "./plasmic"; // plasmic-import: vjKrf5VTGyf85
 import { _useStyleTokens } from "./PlasmicStyleTokensProvider"; // plasmic-import: vjKrf5VTGyf85cjoyQhAdK/styleTokensProvider
 import "@plasmicapp/react-web/lib/plasmic.css";
 import sty from "./PlasmicHomepage.module.css"; // plasmic-import: dolkkdEiMvRb/css
+import PdPtransSvgIcon from "./icons/PlasmicIcon__PdPtransSvg"; // plasmic-import: mSCznaX6RnB_/icon
 import BrandGithubFilledIcon from "../library_tabler_3_2_icons/icons/PlasmicIcon__BrandGithubFilled"; // plasmic-import: bKFzb-NyWBDz/icon
 import Icon2Icon from "./icons/PlasmicIcon__Icon2"; // plasmic-import: efCl47PP6Ee9/icon
 import Vector3SvgIcon from "./icons/PlasmicIcon__Vector3Svg"; // plasmic-import: 1UuHEczVm_Gm/icon
+import Icon5Icon from "./icons/PlasmicIcon__Icon5"; // plasmic-import: wWYKpgtqDZ4v/icon
+import Icon6Icon from "./icons/PlasmicIcon__Icon6"; // plasmic-import: FEVqb8wnTa2P/icon
+import AProposBtnIcon from "./icons/PlasmicIcon__AProposBtn"; // plasmic-import: tVDREEJzWkC2/icon
+import Icon7Icon from "./icons/PlasmicIcon__Icon7"; // plasmic-import: ofA6IEjY2hwk/icon
 import { fetchContent as __fn_plasmicCms__fetchContent } from "@plasmicpkgs/cms";
 
 const emptyProxy = new Proxy(() => "", {
@@ -245,21 +250,9 @@ function PlasmicHomepage__RenderFunc(props) {
           data-plasmic-name={"navigationBar"}
           data-plasmic-override={overrides.navigationBar}
           brand={
-            <PlasmicImg__
-              alt={""}
-              className={classNames(sty.img__dg3XZ)}
-              displayHeight={"100px"}
-              displayMaxHeight={"none"}
-              displayMaxWidth={"none"}
-              displayMinHeight={"0"}
-              displayMinWidth={"0"}
-              displayWidth={"auto"}
-              src={{
-                src: "/plasmic/starter_project_desktop_first/images/pdPtransPng.png",
-                fullWidth: 1024,
-                fullHeight: 1024,
-                aspectRatio: undefined
-              }}
+            <PdPtransSvgIcon
+              className={classNames("all", sty.svg___9Ucfy)}
+              role={"img"}
             />
           }
           className={classNames("__wab_instance", sty.navigationBar)}
@@ -468,22 +461,9 @@ function PlasmicHomepage__RenderFunc(props) {
                 role={"img"}
               />
 
-              <PlasmicImg__
-                alt={""}
-                className={classNames(sty.img__mz2WF)}
-                displayHeight={"auto"}
-                displayMaxHeight={"none"}
-                displayMaxWidth={"100%"}
-                displayMinHeight={"0"}
-                displayMinWidth={"0"}
-                displayWidth={"auto"}
-                loading={"lazy"}
-                src={{
-                  src: "/plasmic/starter_project_desktop_first/images/image.svg",
-                  fullWidth: 270,
-                  fullHeight: 148,
-                  aspectRatio: undefined
-                }}
+              <Icon5Icon
+                className={classNames("all", sty.svg__i1Pgy)}
+                role={"img"}
               />
             </div>
             <div className={classNames("all", sty.column__anGk2)}>
@@ -492,16 +472,8 @@ function PlasmicHomepage__RenderFunc(props) {
                 data-plasmic-override={overrides.freeBox}
                 className={classNames("all", sty.freeBox)}
               >
-                <PlasmicImg__
-                  alt={""}
-                  className={classNames(sty.img__fc0Yi)}
-                  displayHeight={"auto"}
-                  displayMaxHeight={"none"}
-                  displayMaxWidth={"75%"}
-                  displayMinHeight={"0"}
-                  displayMinWidth={"0"}
-                  displayWidth={"auto"}
-                  loading={"lazy"}
+                <Icon6Icon
+                  className={classNames("all", sty.svg__dgYup)}
                   onClick={async event => {
                     const $steps = {};
                     $steps["goToProjects"] = true
@@ -529,25 +501,11 @@ function PlasmicHomepage__RenderFunc(props) {
                       $steps["goToProjects"] = await $steps["goToProjects"];
                     }
                   }}
-                  quality={100}
-                  src={{
-                    src: "/plasmic/starter_project_desktop_first/images/monTravail3Svg.svg",
-                    fullWidth: 365,
-                    fullHeight: 114,
-                    aspectRatio: undefined
-                  }}
+                  role={"img"}
                 />
 
-                <PlasmicImg__
-                  alt={""}
-                  className={classNames(sty.img__crNs2)}
-                  displayHeight={"auto"}
-                  displayMaxHeight={"none"}
-                  displayMaxWidth={"75%"}
-                  displayMinHeight={"0"}
-                  displayMinWidth={"0"}
-                  displayWidth={"auto"}
-                  loading={"lazy"}
+                <AProposBtnIcon
+                  className={classNames("all", sty.svg__qppC8)}
                   onClick={async event => {
                     const $steps = {};
                     $steps["goToAboutMe"] = true
@@ -575,26 +533,11 @@ function PlasmicHomepage__RenderFunc(props) {
                       $steps["goToAboutMe"] = await $steps["goToAboutMe"];
                     }
                   }}
-                  quality={100}
-                  src={{
-                    src: "/plasmic/starter_project_desktop_first/images/aPropos3Svg.svg",
-                    fullWidth: 330,
-                    fullHeight: 102,
-                    aspectRatio: undefined
-                  }}
+                  role={"img"}
                 />
 
-                <PlasmicImg__
-                  alt={""}
-                  className={classNames(sty.img__ea9V)}
-                  displayHeight={"auto"}
-                  displayMaxHeight={"none"}
-                  displayMaxWidth={"75%"}
-                  displayMinHeight={"0"}
-                  displayMinWidth={"0"}
-                  displayWidth={"auto"}
-                  format={"webp"}
-                  loading={"lazy"}
+                <Icon7Icon
+                  className={classNames("all", sty.svg___3ERcZ)}
                   onClick={async event => {
                     const $steps = {};
                     $steps["goToContact"] = true
@@ -622,13 +565,7 @@ function PlasmicHomepage__RenderFunc(props) {
                       $steps["goToContact"] = await $steps["goToContact"];
                     }
                   }}
-                  quality={100}
-                  src={{
-                    src: "/plasmic/starter_project_desktop_first/images/contact4Svg.svg",
-                    fullWidth: 365,
-                    fullHeight: 114,
-                    aspectRatio: undefined
-                  }}
+                  role={"img"}
                 />
               </div>
             </div>

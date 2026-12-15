@@ -41,6 +41,7 @@ import { _useGlobalVariants } from "./plasmic"; // plasmic-import: vjKrf5VTGyf85
 import { _useStyleTokens } from "./PlasmicStyleTokensProvider"; // plasmic-import: vjKrf5VTGyf85cjoyQhAdK/styleTokensProvider
 import "@plasmicapp/react-web/lib/plasmic.css";
 import sty from "./PlasmicProjects.module.css"; // plasmic-import: -1HvSYwQOMxw/css
+import PdPtransSvgIcon from "./icons/PlasmicIcon__PdPtransSvg"; // plasmic-import: mSCznaX6RnB_/icon
 import BrandGithubFilledIcon from "../library_tabler_3_2_icons/icons/PlasmicIcon__BrandGithubFilled"; // plasmic-import: bKFzb-NyWBDz/icon
 import { fetchContent as __fn_plasmicCms__fetchContent } from "@plasmicpkgs/cms";
 
@@ -357,21 +358,36 @@ function PlasmicProjects__RenderFunc(props) {
                 legacyBehavior={false}
                 platform={"nextjs"}
               >
-                <PlasmicImg__
-                  alt={""}
-                  className={classNames(sty.img__zoMmB)}
-                  displayHeight={"100px"}
-                  displayMaxHeight={"none"}
-                  displayMaxWidth={"none"}
-                  displayMinHeight={"0"}
-                  displayMinWidth={"0"}
-                  displayWidth={"auto"}
-                  src={{
-                    src: "/plasmic/starter_project_desktop_first/images/pdPtransPng.png",
-                    fullWidth: 1024,
-                    fullHeight: 1024,
-                    aspectRatio: undefined
+                <PdPtransSvgIcon
+                  className={classNames("all", sty.svg__s6V8U)}
+                  onClick={async event => {
+                    const $steps = {};
+                    $steps["goToHomepage"] = true
+                      ? (() => {
+                          const actionArgs = { destination: `/` };
+                          return (({ destination }) => {
+                            if (
+                              typeof destination === "string" &&
+                              destination.startsWith("#")
+                            ) {
+                              document
+                                .getElementById(destination.substr(1))
+                                .scrollIntoView({ behavior: "smooth" });
+                            } else {
+                              __nextRouter?.push(destination);
+                            }
+                          })?.apply(null, [actionArgs]);
+                        })()
+                      : undefined;
+                    if (
+                      $steps["goToHomepage"] != null &&
+                      typeof $steps["goToHomepage"] === "object" &&
+                      typeof $steps["goToHomepage"].then === "function"
+                    ) {
+                      $steps["goToHomepage"] = await $steps["goToHomepage"];
+                    }
                   }}
+                  role={"img"}
                 />
               </PlasmicLink__>
             }
@@ -467,9 +483,7 @@ function PlasmicProjects__RenderFunc(props) {
                   {"CV"}
                 </PlasmicLink__>
                 <BrandGithubFilledIcon
-                  data-plasmic-name={"svg"}
-                  data-plasmic-override={overrides.svg}
-                  className={classNames("all", sty.svg)}
+                  className={classNames("all", sty.svg__mjnfd)}
                   onClick={async event => {
                     const $steps = {};
                     $steps["goToHttpsGithubComYithash2"] = true
@@ -1134,16 +1148,14 @@ const PlasmicDescendants = {
     "projectPopOver",
     "navigationBar",
     "cv",
-    "svg",
     "sliderCarousel2",
     "sliderCarousel",
     "projectIcon"
   ],
 
   projectPopOver: ["projectPopOver"],
-  navigationBar: ["navigationBar", "cv", "svg"],
+  navigationBar: ["navigationBar", "cv"],
   cv: ["cv"],
-  svg: ["svg"],
   sliderCarousel2: ["sliderCarousel2"],
   sliderCarousel: ["sliderCarousel"],
   projectIcon: ["projectIcon"]
@@ -1184,7 +1196,6 @@ export const PlasmicProjects = Object.assign(
     projectPopOver: makeNodeComponent("projectPopOver"),
     navigationBar: makeNodeComponent("navigationBar"),
     cv: makeNodeComponent("cv"),
-    svg: makeNodeComponent("svg"),
     sliderCarousel2: makeNodeComponent("sliderCarousel2"),
     sliderCarousel: makeNodeComponent("sliderCarousel"),
     projectIcon: makeNodeComponent("projectIcon"),

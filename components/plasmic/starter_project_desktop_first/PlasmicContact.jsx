@@ -26,6 +26,7 @@ import { _useGlobalVariants } from "./plasmic"; // plasmic-import: vjKrf5VTGyf85
 import { _useStyleTokens } from "./PlasmicStyleTokensProvider"; // plasmic-import: vjKrf5VTGyf85cjoyQhAdK/styleTokensProvider
 import "@plasmicapp/react-web/lib/plasmic.css";
 import sty from "./PlasmicContact.module.css"; // plasmic-import: JZShMp8v9nIF/css
+import PdPtransSvgIcon from "./icons/PlasmicIcon__PdPtransSvg"; // plasmic-import: mSCznaX6RnB_/icon
 import BrandGithubFilledIcon from "../library_tabler_3_2_icons/icons/PlasmicIcon__BrandGithubFilled"; // plasmic-import: bKFzb-NyWBDz/icon
 import BrandGithubIcon from "../library_tabler_3_2_icons/icons/PlasmicIcon__BrandGithub"; // plasmic-import: p6FMrAPhCsWR/icon
 import BrandItchIcon from "../library_tabler_3_2_icons/icons/PlasmicIcon__BrandItch"; // plasmic-import: hk-NM_s2ihN8/icon
@@ -186,21 +187,36 @@ function PlasmicContact__RenderFunc(props) {
                 legacyBehavior={false}
                 platform={"nextjs"}
               >
-                <PlasmicImg__
-                  alt={""}
-                  className={classNames(sty.img___6JuDy)}
-                  displayHeight={"100px"}
-                  displayMaxHeight={"none"}
-                  displayMaxWidth={"none"}
-                  displayMinHeight={"0"}
-                  displayMinWidth={"0"}
-                  displayWidth={"auto"}
-                  src={{
-                    src: "/plasmic/starter_project_desktop_first/images/pdPtransPng.png",
-                    fullWidth: 1024,
-                    fullHeight: 1024,
-                    aspectRatio: undefined
+                <PdPtransSvgIcon
+                  className={classNames("all", sty.svg__gqEq1)}
+                  onClick={async event => {
+                    const $steps = {};
+                    $steps["goToHomepage"] = true
+                      ? (() => {
+                          const actionArgs = { destination: `/` };
+                          return (({ destination }) => {
+                            if (
+                              typeof destination === "string" &&
+                              destination.startsWith("#")
+                            ) {
+                              document
+                                .getElementById(destination.substr(1))
+                                .scrollIntoView({ behavior: "smooth" });
+                            } else {
+                              __nextRouter?.push(destination);
+                            }
+                          })?.apply(null, [actionArgs]);
+                        })()
+                      : undefined;
+                    if (
+                      $steps["goToHomepage"] != null &&
+                      typeof $steps["goToHomepage"] === "object" &&
+                      typeof $steps["goToHomepage"].then === "function"
+                    ) {
+                      $steps["goToHomepage"] = await $steps["goToHomepage"];
+                    }
                   }}
+                  role={"img"}
                 />
               </PlasmicLink__>
             }

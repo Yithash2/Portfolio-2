@@ -65,13 +65,12 @@
     margin-bottom: 31px;
   }
 }
-.img__dg3XZ {
-  animation: none;
+.svg___9Ucfy {
   object-fit: cover;
+  max-width: 100%;
+  width: 100px;
   height: 100px;
-}
-.img__dg3XZ > picture > img {
-  object-fit: cover;
+  color: var(--token-qHSbZpIwW50i);
 }
 .img__igaG1 {
   animation: none;
@@ -236,8 +235,8 @@
   transform: rotate3d(0, 0, 1, 7deg);
   margin-bottom: 0px;
   align-self: center;
-  height: 163px;
-  width: 275px;
+  height: 185px;
+  width: 404px;
   flex-shrink: 0;
 }
 @media (min-width: 0px) and (max-width: 768px) {
@@ -279,18 +278,40 @@
 .root .svg__zrDv5:hover {
   animation: var(--anim-Bdgh5Jch4Aiy) 1s ease 0s infinite normal none running;
 }
-.img__mz2WF {
+.svg__i1Pgy {
+  animation: none;
   object-fit: cover;
   max-width: 100%;
+  color: var(--token-1xOXQBzmyQAw);
+  width: 288px;
+  margin-left: 0px;
+  left: auto;
+  top: auto;
+  z-index: 0;
+  position: relative;
   align-self: center;
-}
-.img__mz2WF > picture > img {
-  object-fit: cover;
+  cursor: pointer;
+  filter: none;
+  backdrop-filter: none;
+  box-shadow: none;
+  height: 186px;
+  flex-shrink: 0;
+  -webkit-backdrop-filter: none;
 }
 @media (min-width: 0px) and (max-width: 768px) {
-  .img__mz2WF {
+  .svg__i1Pgy {
+    top: auto;
+    left: auto;
+    align-self: center;
+    height: 158px;
     flex-shrink: 1;
+    color: #00ffb0;
   }
+}
+.root .svg__i1Pgy:hover {
+  animation: none;
+  left: auto;
+  top: auto;
 }
 .column__anGk2 {
   display: flex;
@@ -356,80 +377,39 @@
     margin: 85px 13px 115px;
   }
 }
-.img__fc0Yi {
+.svg__dgYup {
   animation: var(--anim-SAexGLprGssP) 9s ease 0s infinite normal none running;
   object-fit: cover;
-  max-width: 75%;
-  cursor: pointer;
-  transform: rotate3d(0, 0, 1, -15deg);
-  perspective: 0px;
-  backface-visibility: visible;
+  max-width: 100%;
+  width: 5168px;
+  height: 136px;
+  color: var(--token-8kcCXr6gc5Md);
+  flex-shrink: 0;
 }
-.img__fc0Yi > picture > img {
-  object-fit: cover;
-}
-@media (min-width: 0px) and (max-width: 768px) {
-  .img__fc0Yi {
-    animation: var(--anim-3lPetIcksv-7) 14s ease 0s infinite normal none running;
-    transform: scale3d(3, 3, 1) translate3d(0px, 0px, 0px)
-      rotate3d(0, 0, 1, 90deg);
-    align-self: auto;
-    left: auto;
-    top: auto;
-    z-index: 1;
-    position: relative;
-    flex-shrink: 1;
-  }
-}
-.root .img__fc0Yi:hover {
+.root .svg__dgYup:hover {
   animation: var(--anim-IiUeFkEQ4uMP) 0.5s ease 0s 3 normal none running;
 }
-.img__crNs2 {
+.svg__qppC8 {
   animation: var(--anim-6b3rfBN5VdOt) 10s ease 0s infinite normal none running;
   object-fit: cover;
-  max-width: 75%;
-  transform: rotate3d(0, 0, 0, 0deg);
-  cursor: pointer;
-  pointer-events: auto;
-  margin: 0px;
+  max-width: 100%;
+  width: 5168px;
+  height: 136px;
+  color: var(--token-8kcCXr6gc5Md);
+  flex-shrink: 0;
 }
-.img__crNs2 > picture > img {
-  object-fit: cover;
-}
-@media (min-width: 0px) and (max-width: 768px) {
-  .img__crNs2 {
-    animation: var(--anim-IiUeFkEQ4uMP) 10s ease-in-out 0s infinite normal none
-      running;
-    transform: scale3d(3, 3, 1) rotate3d(0, 0, 1, 75deg);
-    flex-grow: 0;
-    flex-shrink: 1;
-  }
-}
-.root .img__crNs2:hover {
+.root .svg__qppC8:hover {
   animation: var(--anim-3lPetIcksv-7) 0.5s ease 0s 3 normal none running;
 }
-.img__ea9V {
-  animation: var(--anim-WM1t2ANPykUT) 13s ease-in-out 0s infinite normal none
-    running;
+.svg___3ERcZ {
+  animation: var(--anim-WM1t2ANPykUT) 8s ease 0s infinite normal none running;
   object-fit: cover;
-  max-width: 75%;
-  transform: rotate3d(0, 0, 1, 15deg);
-  cursor: pointer;
+  max-width: 100%;
+  width: 5168px;
+  height: 136px;
+  color: var(--token-8kcCXr6gc5Md);
+  flex-shrink: 0;
 }
-.img__ea9V > picture > img {
-  object-fit: cover;
-}
-@media (min-width: 0px) and (max-width: 768px) {
-  .img__ea9V {
-    animation: var(--anim-c8JxPEDLtMIq) 7s ease 0s infinite normal none running;
-    transform: scale3d(3, 3, 1) rotate3d(0, 0, 1, 105deg);
-    left: auto;
-    top: auto;
-    z-index: 1;
-    position: relative;
-    flex-shrink: 1;
-  }
-}
-.root .img__ea9V:hover {
+.root .svg___3ERcZ:hover {
   animation: var(--anim-c8JxPEDLtMIq) 0.5s ease 0s 3 normal none running;
 }
