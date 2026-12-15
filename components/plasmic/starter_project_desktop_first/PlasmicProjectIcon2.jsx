@@ -90,20 +90,40 @@ function PlasmicProjectIcon2__RenderFunc(props) {
           displayMinHeight={"0"}
           displayMinWidth={"0"}
           displayWidth={"100%"}
-          loading={"lazy"}
-          src={(() => {
-            try {
-              return $props.currentItem.project.projectIcon.url;
-            } catch (e) {
-              if (
-                e instanceof TypeError ||
-                e?.plasmicType === "PlasmicUndefinedDataError"
-              ) {
-                return undefined;
-              }
-              throw e;
-            }
-          })()}
+          loading={"eager"}
+          src={
+            triggers.hover_root
+              ? (() => {
+                  try {
+                    return (() => {
+                      if ($props.currentItem.project.projectGif)
+                        return $props.currentItem.project.projectGif.url;
+                      else return $props.currentItem.project.projectIcon.url;
+                    })();
+                  } catch (e) {
+                    if (
+                      e instanceof TypeError ||
+                      e?.plasmicType === "PlasmicUndefinedDataError"
+                    ) {
+                      return undefined;
+                    }
+                    throw e;
+                  }
+                })()
+              : (() => {
+                  try {
+                    return $props.currentItem.project.projectIcon.url;
+                  } catch (e) {
+                    if (
+                      e instanceof TypeError ||
+                      e?.plasmicType === "PlasmicUndefinedDataError"
+                    ) {
+                      return undefined;
+                    }
+                    throw e;
+                  }
+                })()
+          }
         />
 
         <div
