@@ -7,7 +7,7 @@ const nextConfig = {
   reactStrictMode: true,
 
   output: "export",
-  basePath: "/Portfolio-2/",
+  basePath: "/Portfolio-2",
 };
 
 export default nextConfig;
