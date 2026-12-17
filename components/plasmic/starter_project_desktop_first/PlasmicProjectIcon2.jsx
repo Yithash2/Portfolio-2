@@ -79,53 +79,105 @@ function PlasmicProjectIcon2__RenderFunc(props) {
       data-plasmic-trigger-props={[triggerRootHoverProps]}
     >
       <div className={classNames("all", sty.freeBox__aw8D)}>
-        <PlasmicImg__
-          data-plasmic-name={"img"}
-          data-plasmic-override={overrides.img}
-          alt={""}
-          className={classNames(sty.img)}
-          displayHeight={"auto"}
-          displayMaxHeight={"none"}
-          displayMaxWidth={"100%"}
-          displayMinHeight={"0"}
-          displayMinWidth={"0"}
-          displayWidth={"100%"}
-          loading={"eager"}
-          src={
-            triggers.hover_root
-              ? (() => {
-                  try {
-                    return (() => {
-                      if ($props.currentItem.project.projectGif)
-                        return $props.currentItem.project.projectGif.url;
-                      else return $props.currentItem.project.projectIcon.url;
-                    })();
-                  } catch (e) {
-                    if (
-                      e instanceof TypeError ||
-                      e?.plasmicType === "PlasmicUndefinedDataError"
-                    ) {
-                      return undefined;
+        <div className={classNames("all", sty.freeBox__rkwZj)}>
+          <PlasmicImg__
+            data-plasmic-name={"img"}
+            data-plasmic-override={overrides.img}
+            alt={""}
+            className={classNames(sty.img)}
+            displayHeight={"auto"}
+            displayMaxHeight={"none"}
+            displayMaxWidth={"100%"}
+            displayMinHeight={"0"}
+            displayMinWidth={"0"}
+            displayWidth={"100%"}
+            loading={"eager"}
+            src={
+              triggers.hover_root
+                ? (() => {
+                    try {
+                      return (() => {
+                        if ($props.currentItem.project.projectGif)
+                          return $props.currentItem.project.projectGif.url;
+                        else return $props.currentItem.project.projectIcon.url;
+                      })();
+                    } catch (e) {
+                      if (
+                        e instanceof TypeError ||
+                        e?.plasmicType === "PlasmicUndefinedDataError"
+                      ) {
+                        return undefined;
+                      }
+                      throw e;
                     }
-                    throw e;
-                  }
-                })()
-              : (() => {
-                  try {
-                    return $props.currentItem.project.projectIcon.url;
-                  } catch (e) {
-                    if (
-                      e instanceof TypeError ||
-                      e?.plasmicType === "PlasmicUndefinedDataError"
-                    ) {
-                      return undefined;
+                  })()
+                : (() => {
+                    try {
+                      return $props.currentItem.project.projectIcon.url;
+                    } catch (e) {
+                      if (
+                        e instanceof TypeError ||
+                        e?.plasmicType === "PlasmicUndefinedDataError"
+                      ) {
+                        return undefined;
+                      }
+                      throw e;
                     }
-                    throw e;
-                  }
-                })()
-          }
-        />
+                  })()
+            }
+          />
 
+          <div className={classNames("all", sty.freeBox___11Jnj)}>
+            {(_par => (!_par ? [] : Array.isArray(_par) ? _par : [_par]))(
+              (() => {
+                try {
+                  return $props.currentItem.project.tags;
+                } catch (e) {
+                  if (
+                    e instanceof TypeError ||
+                    e?.plasmicType === "PlasmicUndefinedDataError"
+                  ) {
+                    return [];
+                  }
+                  throw e;
+                }
+              })()
+            ).map((__plasmic_item_0, __plasmic_idx_0) => {
+              const currentItem = __plasmic_item_0;
+              const currentIndex = __plasmic_idx_0;
+              return (
+                <h1
+                  data-plasmic-name={"h1"}
+                  data-plasmic-override={overrides.h1}
+                  className={classNames(
+                    "all",
+                    "h1",
+                    "h1__vjKrf",
+                    "__wab_text",
+                    sty.h1
+                  )}
+                  key={currentIndex}
+                >
+                  <React.Fragment>
+                    {(() => {
+                      try {
+                        return currentItem.tag;
+                      } catch (e) {
+                        if (
+                          e instanceof TypeError ||
+                          e?.plasmicType === "PlasmicUndefinedDataError"
+                        ) {
+                          return "You won't believe what happens next.";
+                        }
+                        throw e;
+                      }
+                    })()}
+                  </React.Fragment>
+                </h1>
+              );
+            })}
+          </div>
+        </div>
         <div
           data-plasmic-name={"text"}
           data-plasmic-override={overrides.text}
@@ -136,65 +188,15 @@ function PlasmicProjectIcon2__RenderFunc(props) {
           </React.Fragment>
         </div>
       </div>
-      <div className={classNames("all", sty.freeBox___11Jnj)}>
-        {(_par => (!_par ? [] : Array.isArray(_par) ? _par : [_par]))(
-          (() => {
-            try {
-              return $props.currentItem.project.tags;
-            } catch (e) {
-              if (
-                e instanceof TypeError ||
-                e?.plasmicType === "PlasmicUndefinedDataError"
-              ) {
-                return [];
-              }
-              throw e;
-            }
-          })()
-        ).map((__plasmic_item_0, __plasmic_idx_0) => {
-          const currentItem = __plasmic_item_0;
-          const currentIndex = __plasmic_idx_0;
-          return (
-            <h1
-              data-plasmic-name={"h1"}
-              data-plasmic-override={overrides.h1}
-              className={classNames(
-                "all",
-                "h1",
-                "h1__vjKrf",
-                "__wab_text",
-                sty.h1
-              )}
-              key={currentIndex}
-            >
-              <React.Fragment>
-                {(() => {
-                  try {
-                    return currentItem.tag;
-                  } catch (e) {
-                    if (
-                      e instanceof TypeError ||
-                      e?.plasmicType === "PlasmicUndefinedDataError"
-                    ) {
-                      return "You won't believe what happens next.";
-                    }
-                    throw e;
-                  }
-                })()}
-              </React.Fragment>
-            </h1>
-          );
-        })}
-      </div>
     </div>
   );
 }
 
 const PlasmicDescendants = {
-  root: ["root", "img", "text", "h1"],
+  root: ["root", "img", "h1", "text"],
   img: ["img"],
-  text: ["text"],
-  h1: ["h1"]
+  h1: ["h1"],
+  text: ["text"]
 };
 
 function makeNodeComponent(nodeName) {
@@ -230,8 +232,8 @@ export const PlasmicProjectIcon2 = Object.assign(
   {
     // Helper components rendering sub-elements
     img: makeNodeComponent("img"),
-    text: makeNodeComponent("text"),
     h1: makeNodeComponent("h1"),
+    text: makeNodeComponent("text"),
     // Metadata about props expected for PlasmicProjectIcon2
     internalVariantProps: PlasmicProjectIcon2__VariantProps,
     internalArgProps: PlasmicProjectIcon2__ArgProps

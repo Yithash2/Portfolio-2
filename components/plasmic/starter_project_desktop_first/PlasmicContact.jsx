@@ -531,7 +531,7 @@ function PlasmicContact__RenderFunc(props) {
                 sty.h1__eSgN
               )}
             >
-              {"Interr\u00e9ss\u00e9 ? \nContactez-moi !"}
+              {"Int\u00e9ress\u00e9 ? \nContactez-moi !"}
             </h1>
             <div className={classNames("all", sty.freeBox__mMa8F)}>
               <div className={classNames("all", sty.freeBox__rDfsq)}>

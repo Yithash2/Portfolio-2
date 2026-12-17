@@ -62,13 +62,13 @@ function wrapQueriesWithLoadingProxy($q) {
 
 export function generateDynamicMetadata($q, $ctx) {
   return {
-    title: "Projet",
+    title: "Projets",
     openGraph: {
-      title: "Projet"
+      title: "Projets"
     },
     twitter: {
       card: "summary",
-      title: "Projet"
+      title: "Projets"
     }
   };
 }

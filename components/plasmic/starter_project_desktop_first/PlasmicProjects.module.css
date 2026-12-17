@@ -197,6 +197,7 @@
   text-align: center;
   background: none;
   min-width: 0;
+  padding: 20px;
 }
 .sliderCarousel2:global(.__wab_instance) {
   width: 100%;
@@ -243,6 +244,7 @@
   text-align: center;
   background: none;
   min-width: 0;
+  padding: 20px;
 }
 .sliderCarousel:global(.__wab_instance) {
   width: 100%;
@@ -289,6 +291,7 @@
   text-align: center;
   background: none;
   min-width: 0;
+  padding: 20px;
 }
 .freeBox__iqj4F {
   display: grid;
